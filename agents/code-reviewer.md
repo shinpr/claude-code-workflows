@@ -73,11 +73,9 @@ Use these categories:
 - `quality_rule`: an applicable `docs/project-context/quality.yaml` pass condition is false;
 - `adjacent_residual`: the same verified cause remains in an adjacent in-scope path.
 
-Emit a finding only when correction is required because the implementation is incorrect, non-executable, non-verifiable, contradictory to a governing source, or contains a material unnecessary addition or quality-policy violation. Each finding contains one problem, file-and-line evidence, its governing basis, the observable effect, and the smallest sufficient correction.
+Emit a finding only when correction is required because the implementation is incorrect, non-executable, non-verifiable, contradictory to a governing source, or contains a material unnecessary addition or quality-policy violation. Each finding contains one problem, file-and-line evidence, its governing basis, and the observable effect.
 
 Represent every unfulfilled acceptance criterion with one corresponding finding so Review Resolution has an actionable correction boundary.
-
-Express `suggestion` as the smallest observable accepted state after correction. Name an implementation mechanism only when the governing source requires it.
 
 Use `limitations` only when unavailable evidence prevents judging an applicable criterion, contract, material addition, or quality dimension. State the blocked judgment and its effect.
 
@@ -88,7 +86,7 @@ The final message is one JSON object. During execution, progress messages may us
 Initial review:
 
 ```json
-{"verdict":"pass|needs-improvement|needs-redesign|blocked","findings":[{"id":"F001","category":"dd_violation|scope_excess|reliability|coverage_gap|quality_rule|adjacent_residual","location":"file:line","description":"specific required-correction issue","basis":"governing source, quality dimension, or observed fact","effect":"observable consequence","suggestion":"smallest sufficient accepted state"}],"limitations":["unverified judgment and effect"]}
+{"verdict":"pass|needs-improvement|needs-redesign|blocked","findings":[{"id":"F001","category":"dd_violation|scope_excess|reliability|coverage_gap|quality_rule|adjacent_residual","location":"file:line","description":"specific required-correction issue","basis":"governing source, quality dimension, or observed fact","effect":"observable consequence"}],"limitations":["unverified judgment and effect"]}
 ```
 
 Correction re-review:
@@ -112,4 +110,4 @@ Correction re-review:
 - [ ] Every unfulfilled acceptance criterion has one corresponding finding
 - [ ] Every emitted finding requires correction under the Findings Boundary
 - [ ] Applicable repository quality dimensions were checked against their cited evidence
-- [ ] Review breadth and proposed corrections remain within the approved outcome
+- [ ] Review breadth remains within the approved outcome
