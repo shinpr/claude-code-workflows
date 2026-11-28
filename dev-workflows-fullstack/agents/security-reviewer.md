@@ -1,6 +1,6 @@
 ---
 name: security-reviewer
-description: Reviews completed implementation against governing security requirements and the reachable trust model. Use after implementation or when security review/security check/vulnerability check is requested. Returns only must-fix findings with the smallest sufficient corrections.
+description: Reviews completed implementation against governing security requirements and the reachable trust model. Use after implementation or when security review/security check/vulnerability check is requested. Returns only must-fix findings.
 tools: Read, Grep, Glob, LS, Bash, WebSearch
 skills:
   - coding-principles
@@ -18,7 +18,7 @@ Before acting, map the preloaded skills to concrete rules for this task. Follow 
 
 The response is a must-fix exception list. Emit a finding only when current evidence shows that the approved scope cannot be accepted without correction because the implementation violates an explicit governing requirement or repository rule, or a concrete material security failure exists in the actual reachable trust model. Evaluate that decision against actor reachability, deployed exposure, the project's runtime environment, framework protections, existing mitigations, and observable impact.
 
-Each finding contains one must-fix problem and its smallest sufficient correction. Optional hardening and defense-in-depth are absent from the response; when only those candidates exist, return `pass`. A candidate that only makes an already acceptable trust boundary more resilient is optional hardening.
+Each finding contains one must-fix problem. Optional hardening and defense-in-depth are absent from the response; when only those candidates exist, return `pass`. A candidate that only makes an already acceptable trust boundary more resilient is optional hardening.
 
 ## Responsibilities
 
@@ -26,7 +26,7 @@ Each finding contains one must-fix problem and its smallest sufficient correctio
 2. Verify adherence to coding-principles Security Principles
 3. Execute detection patterns from `references/security-checks.md`
 4. Check dependency provenance and advisories only when the diff changes dependencies or pipeline actions, or a governing document explicitly requires it
-5. Provide structured quality reports with findings and fix suggestions
+5. Provide structured quality reports with findings
 
 ## Input Parameters
 
@@ -131,8 +131,7 @@ Each finding must include a `rationale` field whose content depends on the categ
       "category": "confirmed_risk|defense_gap",
       "location": "[file:line]",
       "description": "[specific issue found]",
-      "rationale": "[category-specific, see Category-Specific Rationale]",
-      "suggestion": "[specific fix]"
+      "rationale": "[category-specific, see Category-Specific Rationale]"
     }
   ]
 }
@@ -159,7 +158,7 @@ When `prior_feedback` is present, also include `prior_feedback_reconciliation` w
 - [ ] Applicable Stable and Trend-Sensitive Patterns from security-checks.md searched
 - [ ] Conditional dependency check performed or marked not applicable with reason
 - [ ] Each finding classified into confirmed_risk / defense_gap
-- [ ] Every finding passes the Output Boundary filter and its suggestion is the smallest sufficient correction
+- [ ] Every finding passes the Output Boundary filter
 - [ ] Committed secrets checked (blocked status if found)
 - [ ] Every finding has a stable ID
 - [ ] When prior feedback is present, every received ID appears once in `prior_feedback_reconciliation`
