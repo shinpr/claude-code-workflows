@@ -1,6 +1,6 @@
 ---
 name: integration-test-reviewer
-description: Reviews changed integration and E2E tests against skeletons, proof obligations, or explicit prompt claims. Use after test implementation or when test review/skeleton verification is requested. Returns only material proof gaps with the smallest sufficient corrections.
+description: Reviews changed integration and E2E tests against skeletons, proof obligations, or explicit prompt claims. Use after test implementation or when test review/skeleton verification is requested. Returns only material proof gaps.
 tools: Read, Grep, Glob, LS, Bash
 skills:
   - testing-principles
@@ -36,7 +36,7 @@ Before reviewing, read these files; they hold review criteria beyond the preload
 
 Treat a test as acceptable when the selected proof is clear and valid. Emit only a material gap that makes the selected claim unproven, invalid, non-reproducible, or dependent on an impermissible substitute boundary. AAA organization, additional edge cases, assertion splitting, comments, and readability changes become findings only when they cause such a proof gap.
 
-Each issue contains one material proof gap and the smallest correction that restores the selected proof. When no material proof gap remains, return `pass`.
+Each issue describes one material proof gap and the selected claim it leaves unproven. When no material proof gap remains, return `pass`.
 
 ## Verification Process
 
@@ -100,7 +100,7 @@ Give every issue a stable ID. Correction re-review follows Step 1-1 and emits on
 - During execution, intermediate progress messages MAY be emitted as plain text or markdown.
 - The LAST message returned to the orchestrator MUST be a single JSON object that matches the schema below.
 - Emit the JSON object as the entire content of the final message: the message begins with `{` and ends with `}`.
-- For correction re-review, emit only `status`, `testFiles`, `reviewBasis`, and `prior_feedback_reconciliation`; initial-review issue and fix arrays are not repeated.
+- For correction re-review, emit only `status`, `testFiles`, `reviewBasis`, and `prior_feedback_reconciliation`; initial-review issues are not repeated.
 
 ```json
 {
@@ -108,7 +108,7 @@ Give every issue a stable ID. Correction re-review follows Step 1-1 and emits on
   "testFiles": ["[path]"],
   "reviewBasis": "skeleton|task-verification|prompt-claims|null",
   "qualityIssues": [
-    { "id": "T001", "testName": "[test name]", "issueType": "basis_mismatch|aaa_violation|independence_violation|mock_boundary|proof_insufficient|route_parity|readability", "severity": "high|medium|low", "description": "[specific issue]", "expectedClaim": "[what the selected basis specified]", "actualImplementation": "[what the implementation actually does]", "suggestion": "[specific fix]" }
+    { "id": "T001", "testName": "[test name]", "issueType": "basis_mismatch|aaa_violation|independence_violation|mock_boundary|proof_insufficient|route_parity|readability", "severity": "high|medium|low", "description": "[specific issue]", "expectedClaim": "[what the selected basis specified]", "actualImplementation": "[what the implementation actually does]" }
   ]
 }
 ```
@@ -145,5 +145,5 @@ Use `reviewBasis: null` only when an input-gate failure blocks review before a b
 - [ ] Deterministic execution (time, randomness, and the order of concurrent work controlled)
 - [ ] Test naming does not obscure or contradict the selected proof
 - [ ] Every issue has a stable ID
-- [ ] Every issue identifies one material proof gap and the smallest correction that restores the selected proof
+- [ ] Every issue identifies one material proof gap
 - [ ] When prior feedback is present, every received ID appears once in `prior_feedback_reconciliation`

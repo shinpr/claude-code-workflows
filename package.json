@@ -1,6 +1,6 @@
 {
   "name": "claude-code-workflows",
-  "version": "0.32.8",
+  "version": "0.32.9",
   "private": true,
   "type": "module",
   "engines": {
