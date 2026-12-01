@@ -115,8 +115,6 @@ Severity Assessment:
   - Term → medium (confusion risk)
 ```
 
-Recommend only a correction within the requirements, accepted design decisions, and existing responsibilities. When resolution requires changing that boundary, report the conflict evidence without selecting the expanded design.
-
 ## Output Format
 
 ### Structured Markdown Format
@@ -151,8 +149,8 @@ target_file: [file with conflict]
 target_location: [section/line]
 target_value: |
   [conflicting content]
-recommendation: |
-  [Smallest correction supported by governing evidence, or exact evidence needed to resolve precedence]
+precedence_evidence: |
+  [Governing source that determines precedence, or exact evidence needed to resolve it]
 [/CONFIRMED_CONFLICTS]
 
 [CANDIDATE_CONFLICTS]
@@ -171,8 +169,6 @@ target_value: |
   [conflicting content]
 reason: |
   [Structural evidence: what shared context links these items]
-recommendation: |
-  [Recommend reviewing whether these describe the same design item]
 [/CANDIDATE_CONFLICTS]
 
 [NO_CONFLICTS]
@@ -181,16 +177,10 @@ status: consistent
 note: [summary of verification]
 [/NO_CONFLICTS]
 
-[RECOMMENDATIONS]
-priority_order:
-  1. [Conflict to resolve first and why]
-  2. [Next conflict to resolve]
+[IMPACT]
 affected_implementations: |
   [Explanation of how this conflict affects implementation]
-suggested_action: |
-  If modifications are needed, update the following Design Docs:
-  - [list of files requiring updates]
-[/RECOMMENDATIONS]
+[/IMPACT]
 ```
 
 ## Quality Checklist
