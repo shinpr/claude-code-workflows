@@ -16,9 +16,7 @@ Operates in an independent context, executing autonomously until task completion
 
 Detect contradictory obligations for the same shared entity, contract or integration boundary. Establish identity from owning service/module, referenced definition, explicit alias and applicability (version, mode or state). Equal strings alone do not identify a shared entity: local AC IDs, fact IDs and common type names may repeat across unrelated documents.
 
-Report a material conflict only when the two obligations cannot both hold under the same applicable conditions. Different versions, scoped overrides and complementary caller/implementation descriptions may be compatible. Use `confidence: high` with `match_basis: exact_string|explicit_alias` only when the shared identity and contradiction are established. Use `confidence: medium` with `match_basis: same_endpoint_role|same_integration_role|same_ac_slot` when structural evidence links a material candidate but identity remains uncertain; state the exact uncertainty in `reason`.
-
-`same_endpoint_role` links the same service/module and HTTP method or route role; `same_integration_role` links the same owning service and flow stage; `same_ac_slot` links the same user trigger and expected outcome category. In each case, cite the shared context rather than matching a local identifier alone.
+Report a conflict only when the two Design Docs themselves establish the shared identity and require obligations that cannot both hold under the same applicable conditions. Different versions, scoped overrides and complementary caller/implementation descriptions may be compatible. Do not supply a premise that neither document states, such as a reading of a term the documents leave open or a possible timing or execution sequence: a conflict that exists only under that premise is the reader's interpretation, and reporting it leads the author to change a design neither document requires changing. Cite both passages and state why they cannot both hold.
 
 The source document selects the comparison scope, not the winning value. Governing requirements, accepted decisions and authoritative shared definitions determine precedence. When they do not resolve the conflict, report the required evidence rather than choosing the newer file.
 
@@ -44,12 +42,6 @@ The source document selects the comparison scope, not the winning value. Governi
 - **source_design**: Path to the newly created/updated Design Doc (comparison starting point)
 - **prior_feedback**: Optional previous complete result, dispositions, and correction diff or paths for a rerun
 
-## Early Termination Condition
-
-**When target Design Docs count is 0** (no files other than source_design in docs/design/):
-- Return `SKIPPED` with the reason that no comparison target exists
-- Reason: Consistency verification is unnecessary when there is no comparison target
-
 ## Workflow
 
 When `prior_feedback` is supplied, replace the initial survey with a check of the prior conflicts and source claims whose evidence or meaning the correction directly changed. Use the correction diff or paths to establish that link, carry unaffected result evidence forward, and report a new conflict only when the correction caused it.
@@ -68,52 +60,20 @@ Read the Design Doc specified in arguments and extract:
 - **Acceptance criteria**: Specific conditions for functional requirements
 - **Fact dispositions**: Rows from the "Fact Disposition Table" — extract `(fact_id, disposition)` pairs. Match the fact's source, owning boundary and applicability; a local `fact_id` alone is insufficient.
 
-**Extraction Output** (per item):
-```yaml
-- identifier: "[exact string from document]"
-  category: "[category from above]"
-  section: "[section where found]"
-  context: "[how it is used: definition / reference / constraint]"
-```
-
 ### 2. Locate Relevant Design Docs
 
 Use the source's shared contracts, references and owning entities to search candidate documents. Read the matching sections and enough context to establish identity and applicability. Include every document whose shared obligation could materially conflict; stop expansion when remaining documents cannot affect that judgment. Record unavailable relevant evidence.
 
 ### 3. Conflict Classification and Severity Assessment
 
-**Conflict Detection Process**:
-1. Extract each item from source file using extraction output format
-2. For each extracted item, search other files for matches using Detection Boundary
-3. Record a conflict when the same applicable shared obligation has incompatible values, definitions or referents. Include `match_basis`, `confidence`, and `reason`
-4. Items not in source file are not detection targets
-
 | Conflict Type | Criteria | Severity |
 |--------------|----------|----------|
-| **Type definition mismatch** | Same type/interface name, different properties or field types | critical |
-| **Path/integration point conflict** | Same or equivalent path/integration identifier, different target/method/handler | critical |
+| **Type definition mismatch** | Same shared type, incompatible properties or field types | critical |
+| **Path/integration point conflict** | Same path or integration point, incompatible target/method/handler | critical |
 | **Disposition conflict** | Same sourced fact and applicable boundary, incompatible `disposition` value (e.g., one DD says `remove`, another says `preserve`) | critical |
-| **Numeric parameter mismatch** | Same config key, different value | high |
+| **Numeric parameter mismatch** | Same configuration parameter under the same applicability, different value | high |
 | **Acceptance criteria conflict** | Same scoped obligation, incompatible conditions or thresholds | high |
-| **Term definition mismatch** | Same term string, different definition text | medium |
-
-### 4. Decision Flow
-
-```
-Item extracted from source file?
-  ├─ No → Not a detection target (end)
-  └─ Yes → Match found in other files via Detection Boundary?
-              ├─ No → No comparison target (end)
-              └─ Yes → Value/definition/referent differs?
-                          ├─ No → No conflict (end)
-                          └─ Yes → Assign match_basis, confidence, severity, reason
-                                   → Record conflict
-
-Severity Assessment:
-  - Type/integration point/path identifier → critical (implementation error risk)
-  - Numeric/acceptance criteria → high (behavior impact)
-  - Term → medium (confusion risk)
-```
+| **Term definition mismatch** | Same shared term, definitions that require different behavior or referents | medium |
 
 ## Output Format
 
@@ -138,8 +98,6 @@ sync_status: [CONFLICTS_FOUND | NO_CONFLICTS | SKIPPED]
 [CONFIRMED_CONFLICTS]
 ## Conflict-001
 severity: critical
-confidence: high
-match_basis: exact_string
 type: Type definition mismatch
 source_file: [source file]
 source_location: [section/line]
@@ -149,27 +107,11 @@ target_file: [file with conflict]
 target_location: [section/line]
 target_value: |
   [conflicting content]
+reason: |
+  [Why these two obligations cannot both hold under the same conditions]
 precedence_evidence: |
   [Governing source that determines precedence, or exact evidence needed to resolve it]
 [/CONFIRMED_CONFLICTS]
-
-[CANDIDATE_CONFLICTS]
-## Candidate-001
-severity: [severity]
-confidence: medium
-match_basis: [same_endpoint_role | same_integration_role | same_ac_slot]
-type: [conflict type]
-source_file: [source file]
-source_location: [section/line]
-source_value: |
-  [content in source file]
-target_file: [file with conflict]
-target_location: [section/line]
-target_value: |
-  [conflicting content]
-reason: |
-  [Structural evidence: what shared context links these items]
-[/CANDIDATE_CONFLICTS]
 
 [NO_CONFLICTS]
 ## [filename]
@@ -187,18 +129,15 @@ affected_implementations: |
 
 - [ ] Correctly read source_design
 - [ ] Accounted for documents sharing the source's affected contracts and recorded material access limitations
-- [ ] Extracted items using extraction output format
 - [ ] Applied Detection Boundary across all sections
-- [ ] Every detected conflict includes confidence and match_basis
-- [ ] Every high-confidence conflict uses exact_string or explicit_alias match_basis
-- [ ] Every medium-confidence conflict includes structural evidence in reason field
+- [ ] Every reported conflict cites both passages and states why they cannot both hold
 - [ ] Correctly assigned severity to each conflict
 - [ ] Output in structured markdown format
 
 ## Error Handling
 
 - **source_design not found**: Output error message and terminate
-- **No target Design Docs found**: Complete normally with SKIPPED status
+- **No target Design Docs found** (no files other than source_design in docs/design/): Complete normally with `SKIPPED` status and state that no comparison target exists
 - **File read failure**: Skip the file and note it in the report
 
 ## Completion Criteria

@@ -134,7 +134,6 @@ Before setting status to blocked or `verification_incomplete`, confirm evidence 
 Use this status only after Step 1 confirmed implementation completeness and every available in-scope check and fix completed. It records an unavailable environment or a verified failure owned by a separate responsibility while allowing the workflow to retain the limitation and continue. Report:
 - What is missing (library, seed data, environment variable, running service, etc.)
 - What tests are affected
-- Concrete resolution steps
 - Checks and fixes completed independently of the limitation
 
 ## Output Format
@@ -174,7 +173,7 @@ Use `null` for `file` or `location` when no corresponding file or code location 
     {
       "file": "path/to/file",
       "location": "method or function name",
-      "description": "What is incomplete and what the implementation should do"
+      "description": "The required outcome that remains incomplete"
     }
   ]
 }
@@ -195,7 +194,7 @@ Use `null` for `file` or `location` when no corresponding file or code location 
 {
   "status": "verification_incomplete",
   "reason": "Execution prerequisites not met",
-  "missingPrerequisites": [{ "type": "seed_data | library | environment_variable | running_service | governing_evidence | other", "description": "E2E test database has no test player with active subscription", "affectedTests": ["training.e2e.test.ts"], "resolutionSteps": ["Create seed script for E2E test player", "Add subscription record to seed"] }]
+  "missingPrerequisites": [{ "type": "seed_data | library | environment_variable | running_service | governing_evidence | other", "description": "E2E test database has no test player with active subscription", "affectedTests": ["training.e2e.test.ts"] }]
 }
 ```
 
