@@ -5,7 +5,7 @@ description: Determines which of PRD, ADR, UI Spec, Design Doc, and Work Plan a 
 
 # Documentation Creation Criteria
 
-This file holds the routing decision: which documents a change requires and where they live. What to write inside one is defined by its template, linked from Storage Locations.
+This file holds the routing decision: which documents a change requires and where they live. What to write inside one is defined by its template, linked from Storage Locations. Write only the sections the template defines, even where an existing document has one it lacks: the consumers of a document read every section as work to carry out or a decision to keep, so a section the template does not define becomes work and maintenance no one asked for, and later documents copy it.
 
 ## What Each Document Fixes
 

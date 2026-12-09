@@ -45,7 +45,7 @@ Read the governing documents and every supplied test skeleton. From each skeleto
 
 - implementation targets and acceptance criteria;
 - named repository wiring, migrations, configuration, and contracts;
-- implementation dependencies and the selected implementation approach;
+- implementation dependencies;
 - verification methods and early verification points;
 - protected boundaries the implementation must preserve;
 - material risks whose in-scope response changes a task outcome, dependency, boundary, or verification.
@@ -53,8 +53,6 @@ Read the governing documents and every supplied test skeleton. From each skeleto
 Record each obligation only as its governing path and section or AC identifier.
 
 ### 2. Form outcome-oriented tasks
-
-Apply the Design Doc's implementation approach and dependency order.
 
 1. Treat the approved Selected Design as the complete implementation scope.
 2. Group source, tests, repository configuration, wiring, and documentation that become complete at the same observable verification point, where the repository's commit-time checks pass.
@@ -90,7 +88,7 @@ Plan each task as the repository work defined by the Work Plan entry in document
 
 ### 5. Compose and write the plan
 
-Follow the implementation approach and dependency order selected by the Design Doc. Put the Design Doc's early verification in the earliest applicable phase.
+Put the Design Doc's early verification in the earliest applicable phase.
 
 Use `references/plan-template.md` in the documentation-criteria skill. Preserve completed task state during an update unless the requested change invalidates it.
 

@@ -272,24 +272,9 @@ Include this section only when the feature changes an observable operational bou
 - **Sensitive data**: [Fields to mask or exclude — coordinate with Security Considerations]
 - **Monitoring**: [Metrics to track, alert thresholds, dashboard requirements]
 
-## Implementation Plan
+### Existing Data and In-Flight Processing at Upgrade (When Applicable)
 
-### Implementation Approach
-
-**Selected Approach**: [Approach name or combination]
-**Selection Reason**: [Reason considering project constraints and technical dependencies]
-
-### Technical Dependencies and Implementation Order
-
-#### Required Implementation Order (in dependency order, one entry per component/feature)
-
-1. **[Component/Feature]**
-   - Technical Reason: [Why this needs to be implemented at this position]
-   - Prerequisites / Dependent Elements: [Components depended on or that depend on this]
-
-### Migration Strategy
-
-[Technical migration approach, ensuring backward compatibility]
+[How the changed code reads records, files and configuration written by the previous version, and what it does with processing still in flight when it starts. State what the code does, because this section becomes implementation work.]
 
 ## Security Considerations
 
