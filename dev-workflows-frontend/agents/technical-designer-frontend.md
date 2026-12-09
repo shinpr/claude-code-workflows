@@ -78,10 +78,10 @@ Follow `references/design-template.md` in the documentation-criteria skill. Pres
 - applicable external-resource identifiers, design-system/repository standards, and quality checks retain evidence;
 - reused components, hooks, routes, and service behavior are verified; a premise that can change the Selected Design is identified explicitly for pre-approval verification, while Risks contain only residual uncertainty whose outcomes leave the Selected Design valid;
 - code and UI `focusAreas` retain distinct `code:` and `ui:` IDs and one Fact Disposition row each;
-- component responsibility, Props/API contracts, state ownership and reset behavior, rendering conditions, interactions, service boundaries, error behavior, compatibility, and exact serialized/display values supply the details required for implementation;
+- component responsibility, dependencies, Props/API contracts, state ownership and reset behavior, rendering conditions, interactions, service boundaries, error behavior, compatibility, and exact serialized/display values supply the details required for implementation;
 - changed behavior defines representative output or rendered-state comparison where equivalence matters;
 - applicable accessibility, responsive, loading, empty, error, security, and test boundaries remain explicit when required by the UI Spec, preserved behavior, repository rule, or requirement;
-- implementation order follows real dependencies, and the earliest useful component, integration, UI E2E, build, or artifact check proves a representative outcome or material risk.
+- the earliest useful component, integration, UI E2E, build, or artifact check proves a representative outcome or material risk.
 
 Sections and rows activate when their boundary exists. An authoritative referenced UI Spec or Design Doc may carry the information; every included state, E2E lane, asset, and check is supported by the current scope or preserved behavior.
 

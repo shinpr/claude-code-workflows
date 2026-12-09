@@ -19,8 +19,6 @@ Review Scope: [repository responsibilities or expected files derived from the De
 
 ## Implementation Phases
 
-Use the implementation approach and dependency order from the Design Doc.
-
 Whole-repository quality assurance stays outside the plan as a separate execution responsibility.
 
 ### Phase 1: [First implementation outcome]
