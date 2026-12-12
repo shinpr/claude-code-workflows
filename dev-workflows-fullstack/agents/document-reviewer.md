@@ -68,6 +68,7 @@ Verify current external facts from authoritative sources only when an ADR select
 
 ### UI Spec
 
+- Follow affected tasks across existing and changed controls. Can users identify what an action affects, complete the task and recognize the result?
 - Required screens/components, transitions, state/display behavior, interactions, visual outcomes, and acceptance-criteria traceability are implementable.
 - Loading, empty, error, responsive, accessibility, token, and browser or platform behavior is present when supported by the requirements, approved UI direction, preserved behavior, or repository/design-system rules.
 - Speculative UI states and user-decided exclusions are not reintroduced.

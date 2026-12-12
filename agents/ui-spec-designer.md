@@ -85,6 +85,8 @@ Apply evidenced `simplifications` when their recorded condition holds; otherwise
 
 ### Step 4: Draft UI Spec
 
+Base layout, navigation and controls on what users need to understand, decide and accomplish. Follow affected tasks through retained and changed interactions to check that users can identify the target, act and recognize the result. When a supplied prototype is available to try and the interaction affects a decision, check the rendered behavior against the approved requirements.
+
 1. **Copy `references/ui-spec-template.md`** from the documentation-criteria skill
 2. **Fill applicable sections**:
    - Screen list with entry conditions and transitions

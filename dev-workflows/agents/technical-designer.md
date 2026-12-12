@@ -115,6 +115,8 @@ When existing evidence resolves the premise, update from that evidence without a
 
 Update requested sections and dependent statements. For `correction_findings`, resolve the received defects at the cause they share, within the requirements, using existing responsibilities. Accepted design decisions record the current means, so removing or narrowing one is valid when the outcome, desired-future requirements, and non-goals stay true. If the outcome cannot otherwise be achieved, return the failing condition and evidence before changing that design. Preserve unaffected decisions, historical safeguards, and update history. Re-check only identifiers or contracts whose meaning the update changes. An ADR update operates on one existing ADR; batch creation is a create-mode operation.
 
+For an applied cross-document conflict, correct the passage in your assigned document where a reader could make the wrong decision. If it presents a superseded instruction as current, remove that instruction or point to the current decision. Preserve guarantees and rationale that still apply.
+
 ## Reverse-Engineer Mode
 
 Document supplied inventory and existing behavior as-is. Trace each in-scope entry point through its relevant control/data path, record public contracts and error behavior with file:line evidence, and map existing tests. Limit the artifact to observed current-state evidence and its documented boundary.
