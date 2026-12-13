@@ -35,4 +35,5 @@ Before writing a test, inspect the test scripts, runner configuration, setup fil
 ## Assertion Rules
 
 - Use mock-call assertions only when the call contract itself is the observable boundary.
+- When a supported transition can break a required state guarantee, verify the behavior across that transition at the narrowest boundary that can expose the failure.
 - For asynchronous UI, use the repository's established async query/wait pattern and assert the resulting user-visible state.

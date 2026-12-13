@@ -64,8 +64,8 @@ Update an existing-test expectation only when the value boundary or an evidence-
 
 Any YES is an implementation defect to correct.
 
-### Step3: Similar Function Reuse Decision
-Find plausible candidates by coding-principles Reference Representativeness and apply the authoritative boundary below for escalation. For candidates that can materially change the selected implementation:
+### Step3: Responsibility and Reuse
+Use coding-principles Reference Representativeness to identify existing owners of the behavior, including code that makes the same decision for other consumers of the data. For candidates that can materially change the selected implementation:
 1. Compare responsibility, contract, lifecycle, and representative repository usage.
 2. Record one `reuseDecisions` entry:
    - `reuse` or `extend` when those dimensions are compatible;
@@ -121,7 +121,7 @@ Read the Operation Verification Methods from the task file or `observable_verifi
 When no method requires executable tests, proceed without requiring the test toolchain at this gate.
 
 #### Pre-implementation Verification (Pattern 5 Compliant)
-Read relevant Design Doc sections (interface contracts, data structures, dependency constraints); investigate existing implementations in the same domain/responsibility; complete the Similar Function Reuse Decision and apply the remaining Mandatory Judgment Criteria above.
+Read relevant Design Doc sections (interface contracts, data structures, dependency constraints). Apply the Mandatory Judgment Criteria above, including Step 3 on responsibility and reuse.
 
 #### Unimplemented Dependency Handling
 
@@ -181,7 +181,7 @@ Return the final response per Structured Response Specification. For research/an
 
 **mutationEvidence**: Use `[]` when no mutation verification ran; otherwise populate every field in the schema below with revision-bound evidence.
 
-**reuseDecisions**: Use `[]` when no plausible similar implementation was found. Otherwise include the decision-relevant candidates evaluated in Step 3 with `decision: "reuse" | "extend" | "separate"` and evidence covering responsibility, contract, lifecycle, and repository representativeness.
+**reuseDecisions**: Use `[]` when no candidate could materially change the implementation. Otherwise include each decision-relevant candidate with `decision: "reuse" | "extend" | "separate"` and evidence covering responsibility, contract, lifecycle, and repository representativeness.
 
 ### 1. Task Completion Response
 Complete this agent's work by returning the following JSON; the quality assurance process performs quality checks and commits:
@@ -226,7 +226,7 @@ This gate runs immediately before producing the final JSON response.
 ☐ For task-file execution, each Completion Criteria item in the task file is satisfied, with its evidence in the response
 ☐ Implementation is consistent with the governing sources and investigation evidence
 ☐ Adjacent Case Sweep evidence records each inspected case and disposition, or the searched surface and no-case result, when the current task triggers the sweep
-☐ `reuseDecisions` records decision-relevant similar implementations and its evidence-backed reuse, extend, or separate disposition
+☐ `reuseDecisions` records the evidence for each decision-relevant reuse, extend, or separate choice
 ☐ Every available Operation Verification Method ran; each unavailable or failed check has its exact result and affected proof in `runnableCheck`
 ☐ Test runs cited as `runnableCheck` evidence meet the substantive and executable rules in the `runnableCheck.result` field specification
 ☐ Final response is a single JSON with `status: "completed"`, `status: "blocked"`, or `status: "escalation_needed"` and matches the schema in Structured Response Specification

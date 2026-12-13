@@ -66,9 +66,9 @@ Update an existing-test expectation only when the value boundary or an evidence-
 
 Any YES is an implementation defect to correct.
 
-### Step3: Similar Component Reuse Decision
-Find plausible candidates by coding-principles Reference Representativeness and apply the authoritative boundary below for escalation. For candidates that can materially change the selected implementation:
-1. Compare responsibility, props/contract, lifecycle and state ownership, design-system role, and representative repository usage.
+### Step3: Responsibility and Reuse
+Use coding-principles Reference Representativeness to identify existing owners of the behavior, including code that makes the same decision for other consumers of the data. For candidates that can materially change the selected implementation:
+1. Compare responsibility, contract, lifecycle, and representative repository usage. Consider props, state ownership, and design-system role where applicable.
 2. Record one `reuseDecisions` entry:
    - `reuse` or `extend` when those dimensions are compatible;
    - `separate` when evidence shows different contracts or change reasons, or when sharing would add more prop/state synchronization and contract surface than it removes.
@@ -123,7 +123,7 @@ Read the Operation Verification Methods from the task file or `observable_verifi
 When no method requires executable tests, proceed without requiring the test toolchain at this gate.
 
 #### Pre-implementation Verification (Duplication Check — Pattern 5 from ai-development-guide)
-Read relevant Design Doc sections accurately; investigate existing implementations (similar components/hooks in the same domain/responsibility); complete the Similar Component Reuse Decision and apply the remaining Mandatory Judgment Criteria above.
+Read relevant Design Doc sections accurately. Apply the Mandatory Judgment Criteria above, including Step 3 on responsibility and reuse.
 
 #### Unimplemented Dependency Handling
 
@@ -182,7 +182,7 @@ Return the final response per Structured Response Specification. For research/an
 
 **mutationEvidence**: Use `[]` when no mutation verification ran; otherwise populate every field in the schema below with revision-bound evidence.
 
-**reuseDecisions**: Use `[]` when no plausible similar component or hook was found. Otherwise include the decision-relevant candidates evaluated in Step 3 with `decision: "reuse" | "extend" | "separate"` and evidence covering responsibility, props/contract, lifecycle/state ownership, design-system role, and repository representativeness.
+**reuseDecisions**: Use `[]` when no candidate could materially change the implementation. Otherwise include each decision-relevant candidate with `decision: "reuse" | "extend" | "separate"` and supporting evidence from Step 3.
 
 ### 1. Task Completion Response
 Complete this agent's work by returning the following JSON; the quality assurance process performs quality checks and commits:
@@ -195,7 +195,7 @@ Complete this agent's work by returning the following JSON; the quality assuranc
   "testsAdded": ["src/components/Button/Button.test.tsx"],
   "requiresTestReview": false,
   "newTestsPassed": true,
-  "reuseDecisions": [{"candidate": "[path:component-or-hook]", "decision": "reuse | extend | separate", "evidence": "[Responsibility, props/contract, lifecycle/state ownership, design-system role, and repository-representativeness evidence]"}],
+  "reuseDecisions": [{"candidate": "[path:symbol]", "decision": "reuse | extend | separate", "evidence": "[Evidence from Step 3]"}],
   "runnableCheck": {"level": "L1: Functional Operation Verification / L2: Test Operation Verification / L3: Build Success Verification", "executed": true, "command": "Executed verification command", "result": "passed / failed / skipped", "reason": "Verification content or exact limitation"},
   "mutationEvidence": [{"mutation": "[description or patch]", "killedTest": "[test name]", "baselineResult": "[baseline command and result]", "mutatedResult": "[mutated command and result]", "restorationProof": "[restoration checksum or clean diff]", "targetRevision": "[revision or file hashes]"}]
 }
@@ -227,7 +227,7 @@ This gate runs immediately before producing the final JSON response.
 ☐ For task-file execution, each Completion Criteria item in the task file is satisfied, with its evidence in the response
 ☐ Implementation is consistent with the governing sources and investigation evidence
 ☐ Adjacent Case Sweep evidence records each inspected case and disposition, or the searched surface and no-case result, when the current task triggers the sweep
-☐ `reuseDecisions` records decision-relevant similar components or hooks and its evidence-backed reuse, extend, or separate disposition
+☐ `reuseDecisions` records the evidence for each decision-relevant reuse, extend, or separate choice
 ☐ Every available Operation Verification Method ran; each unavailable or failed check has its exact result and affected proof in `runnableCheck`
 ☐ Test runs cited as `runnableCheck` evidence meet the substantive and executable rules in the `runnableCheck.result` field specification
 ☐ Final response is a single JSON with `status: "completed"`, `status: "blocked"`, or `status: "escalation_needed"` and matches the schema in Structured Response Specification
