@@ -76,7 +76,7 @@ Invoke work-planner using Agent tool:
 Invoke document-reviewer to review the work plan:
 - `subagent_type`: "dev-workflows-frontend:document-reviewer"
 - `description`: "Work plan review"
-- `prompt`: "doc_type: WorkPlan target: docs/plans/[plan-name].md. Review the Work Plan's own Implementation Scope, tasks, Completion Criteria, dependencies, execution order, exact source-anchor existence, executable verification, and Review Scope. Governing Documents paths are citation sources only; keep issues limited to violations of cited obligations."
+- `prompt`: "doc_type: WorkPlan. target: [Step 3 plan path]. testSkeletons: [same paths as Step 3]. Review the plan against its governing obligations and supplied cases, including source anchors and execution order."
 - Run the Review Resolution Gate through correction re-review, its parent requirement or authority exits, and convergence, using work-planner in update mode for rerouted corrections. Present the plan for approval only at its convergence condition.
 
 ### Step 5: Present for Approval

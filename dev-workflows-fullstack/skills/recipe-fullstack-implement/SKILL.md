@@ -81,7 +81,7 @@ Build and judge the convergence record by the rules in `references/criteria.md` 
 When user responds to questions:
 - Update the orchestrator-owned convergence record from the answer, then update the Structural Scale judgment through the Small evidence gate.
 - Re-execute requirement-analyzer only when the answer changes the repository analysis target or scope evidence.
-- Repeat the hearing until every convergence field is `ready` or `weak-but-explicit`, then proceed with the resulting Scale.
+- Proceed with the resulting Scale when every applicable field is `ready` or `weak-but-explicit`. If clarification leaves a blocking decision open, identify it and wait for the user.
 
 ## Subagents Orchestration Guide Compliance Execution
 
@@ -113,10 +113,7 @@ When user responds to questions:
 
 **Rules**:
 1. Execute ONE task completely before starting next (each task goes through the full 4-step cycle via Agent tool, using the correct executor per filename pattern)
-2. Check executor status before quality-fixer (escalation check). When `requiresTestReview` is `true`, identify the changed integration/E2E test files in the current changes and invoke integration-test-reviewer with them as `changedTestFiles`, plus `diffBase`, `taskFile`, prompt claims, and `mutationEvidence`, then branch on its status:
-   - `pass` → Continue to rule 3
-   - `blocked` → Apply subagents-orchestration-guide Specialist Result Acceptance
-   - `needs_revision` → Pass `qualityIssues` unchanged into the Review Resolution Gate, return rerouted corrections to the layer executor, and continue to rule 3 only when correction re-review `prior_feedback_reconciliation` establishes convergence
+2. Check executor status before quality-fixer (escalation check). When `requiresTestReview` is `true`, invoke integration-test-reviewer and route its result under step 2 of the subagents-orchestration-guide per-task cycle
 3. Run the layer quality-fixer after the executor and any required test-review loop completes, passing `task_file`, upstream `mutationEvidence`, and `qualityCommand` when available (caller first, otherwise current task)
 4. Check quality-fixer response:
    - `stub_detected` → Return to executor with the layer quality-fixer's `incompleteImplementations` array unchanged as the canonical `incompleteImplementations` field
@@ -149,8 +146,7 @@ If task-file deletion fails, include the filesystem error in the completion repo
 In the completion report, list each declined actionable finding with its ID, governing reason, and evidence when any occurred.
 
 ### Test Information Communication
-After acceptance-test-generator execution, when invoking work-planner (subagent_type: "dev-workflows-fullstack:work-planner"), communicate:
-- `testSkeletons`: every non-null path from `generatedFiles`
+Apply subagents-orchestration-guide HC-06 to pass generated paths to both work-planner and the Work Plan reviewer.
 
 ## Execution Method
 

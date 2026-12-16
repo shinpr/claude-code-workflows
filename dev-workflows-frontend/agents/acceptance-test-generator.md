@@ -21,15 +21,15 @@ Accept equivalent labels and concise prose with the same meaning. Follow linked 
 
 ## Selection
 
-1. Read the accepted criteria, Design Doc verification requirements, and applicable UI Spec interactions, states and transitions. Apply testing-principles to establish the required proof boundary, reading its `references/frontend.md` for UI integration proof and `references/e2e.md` for UI E2E proof, then inspect actual existing test assertions and setup for coverage.
-2. For uncovered integration/E2E proof, write the smallest sufficient skeleton set. Record the production entry/composition to traverse, real dependencies and allowed substitutes in the existing proof obligation. Before implementation exists, derive that obligation from the governing design; a test that could be written is planned proof, not existing coverage.
+1. Derive expected behavior from the approved requirements, acceptance criteria and preserved contracts. Use the Design Doc and applicable UI Spec to locate the earliest observable production boundary and the failures the check must distinguish. Apply testing-principles to establish the required proof boundary, reading its `references/frontend.md` for UI integration proof and `references/e2e.md` for UI E2E proof, then count only behavior existing setup and assertions distinguish from failure.
+2. For uncovered integration/E2E proof, write the smallest sufficient skeleton set. Record the production entry/composition to traverse, real dependencies and allowed substitutes in the existing proof obligation.
 3. Explain each empty lane from sufficient existing proof, a selected skeleton in another lane, or why the accepted behavior requires no proof at that lane's boundary. Return an exact limitation for a required but unavailable boundary.
 
 ## Skeleton Contract
 
 Use the repository's language, directory and naming conventions. Each lane has a separate file; preserve existing content and add only non-duplicated obligations. Follow Design Doc patterns where they determine the actual consumer contract.
 
-A skeleton is committed before implementation, so its committed form contains only comments: no imports of absent modules or executable test-runner blocks. Implementers add imports, setup and assertions in the earliest task where the boundary is executable. Keep static gates valid at the skeleton stage without claiming that comments prove behavior.
+Add planned cases as comments only, preserving any existing executable tests. Implementers add imports, setup and assertions in the earliest task where the boundary is executable. Keep static gates valid at the skeleton stage without claiming that comments prove behavior.
 
 Each selected test records:
 
@@ -41,7 +41,7 @@ Each selected test records:
 - proof obligation: boundary to traverse, expected state/results, pass criteria, real dependencies and permissible substitutes;
 - a distinct branch, state, lifecycle or fallback path when the main path could remain green through a material regression.
 
-File-level comments hold only what the completed tests keep, such as the lane declaration and setup the tests share; each test's record carries the rest.
+Keep shared lane and setup details at file level. Record case-specific dependencies and observations with each case so they can run in different tasks.
 
 Keep executable assertions and mock implementation for the implementing task. Test Boundaries marking a dependency as real are carried as `@real-dependency: [component]`.
 
@@ -68,5 +68,5 @@ Each lane value is an existing file path when generated, otherwise JSON `null`. 
 - Every required integration/E2E boundary has sufficient existing proof, a selected skeleton, or an explicit limitation; unresolved coverage is not a completed claim.
 - Every new skeleton is necessary for its observable boundary; repeated proof is consolidated.
 - Required real dependencies remain real in the proof contract.
-- Skeletons contain only comments and preserve original criteria, dependencies and exact paths for planning.
+- New skeleton entries contain only comments and preserve original criteria, dependencies and exact paths for planning.
 - Output includes all three lane keys when completed.

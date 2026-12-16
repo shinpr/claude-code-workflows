@@ -17,7 +17,7 @@ description: Defines integration/E2E skeleton annotations, lane and file contrac
 
 ### Required Comment Patterns
 
-Each test MUST include the following annotations:
+Each planned case includes the following annotations. Shared values may appear once at file level:
 
 ```
 AC: [Original acceptance criteria text]
@@ -29,7 +29,7 @@ Selection evidence: [required claim, uncovered failure, and why cheaper existing
 
 Use the project's comment syntax to wrap these annotations (e.g., `//` for C-family, `#` for Python/Ruby/Shell).
 
-`Selection evidence` serves test selection and planning, so the implementing task removes it when it makes the test executable.
+Keep `Selection evidence` with each pending case until that case becomes executable.
 
 ### Verification Items (Optional)
 

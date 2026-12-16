@@ -64,8 +64,8 @@ For each layer with generated skeletons, record the current HEAD as `diffBase`, 
 - Backend or single-layer → `subagent_type`: "dev-workflows-fullstack:task-executor"
 - Frontend → `subagent_type`: "dev-workflows-fullstack:task-executor-frontend"
 - `description`: "Implement integration tests"
-- `direct_scope`: Implement every test defined by the layer-specific generated skeletons
-- `governing_sources`: Layer-specific Design Doc, applicable UI Spec, and generated skeleton paths
+- `direct_scope`: Implement the pending cases in this layer’s generated skeletons
+- `governing_sources`: Step 2 requirement_context, layer-specific Design Doc, applicable UI Spec and generated skeleton paths
 - `observable_verification`: Execute the implemented tests and verify every skeleton claim at its declared boundary
 
 Execute one layer at a time through Steps 3→4→5→6→7 before starting the next.
@@ -82,16 +82,17 @@ Apply this response gate after every task-executor invocation in Steps 3 and 5:
 Invoke integration-test-reviewer using Agent tool:
 - `subagent_type`: "dev-workflows-fullstack:integration-test-reviewer"
 - `description`: "Review test quality"
-- `prompt`: "Review test quality. changedTestFiles: [confirmed changed integration/E2E test paths]. diffBase: [revision recorded before Step 3]. skeletonFiles: [layer-specific paths from Step 2 generatedFiles]. mutationEvidence: [Step 3 mutationEvidence]."
+- `prompt`: "Review test quality. changedTestFiles: [confirmed changed integration/E2E test paths]. diffBase: [revision recorded before Step 3]. skeletonFiles: [layer-specific paths from Step 2 generatedFiles]. promptClaims: [Step 3 direct_scope, governing_sources and observable_verification]. mutationEvidence: [latest executor mutationEvidence]."
 
-**Expected output**: `status` (pass/needs_revision/blocked), `testFiles`, `reviewBasis`, `qualityIssues`; correction re-review also returns `prior_feedback_reconciliation`
+**Expected output**: `status` (pass/needs_revision/blocked), `testFiles`, `qualityIssues`; correction re-review replaces `qualityIssues` with `prior_feedback_reconciliation`
 
 ### Step 5: Apply Review Fixes
 
 Check Step 4 result:
-- `status: pass` → Mark complete, proceed to Step 6
+- Initial `status: pass` → Proceed to Step 6
 - `status: blocked` → Apply Specialist Result Acceptance
-- `status: needs_revision` → Pass Step 4 `qualityIssues` unchanged into the Review Resolution Gate; invoke task-executor for rerouted corrections, return to Step 4, and derive convergence from `prior_feedback_reconciliation`
+- Initial `status: needs_revision` → Pass Step 4 `qualityIssues` unchanged into the Review Resolution Gate; invoke task-executor for rerouted corrections, return to Step 4 with `prior_feedback` under Review Resolution
+- On correction re-review, derive convergence only from `prior_feedback_reconciliation`. Proceed to Step 6 at convergence, including a decline-only result.
 
 Invoke the same layer's task-executor:
 - `description`: "Fix review findings"

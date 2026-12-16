@@ -149,7 +149,7 @@ When adopting a pattern, hook, or library from existing code, apply coding-princ
 #### Implementation Flow
 **When the outcome is already satisfied**: Preserve the implementation and proceed to Operation Verification before reporting completion.
 
-Implement the behaviors the task delivers and prove them under testing-principles and the task's Operation Verification Methods. Before writing component, shared UI logic, or UI integration tests, read `references/frontend.md` in the testing-principles skill, and before writing UI E2E tests, `references/e2e.md`; they define the scope and ownership criteria for those tests. Implement and run required integration/E2E tests in the earliest task where their declared proof boundary and dependencies are executable. Preserve generated skeleton paths and repository-required final checks. When completing a skeleton, remove its `Selection evidence` lines, which served test selection only, and keep its other annotations for test review and lane routing.
+Implement the behaviors the task delivers and prove them under testing-principles and the task's Operation Verification Methods. Before writing component, shared UI logic, or UI integration tests, read `references/frontend.md` in the testing-principles skill, and before writing UI E2E tests, `references/e2e.md`; they define the scope and ownership criteria for those tests. Implement and run required integration/E2E tests in the earliest task where their declared proof boundary and dependencies are executable. Preserve generated skeleton paths and repository-required final checks. Implement and assert the assigned cases and their verification items, leaving later cases intact. For completed cases retain lane routing, real-dependency markers and comments explaining otherwise unclear proof constraints. Remove planning notes.
 
 #### Operation Verification
 - Execute the Operation Verification Methods in the execution instructions
@@ -174,7 +174,7 @@ Return the final response per Structured Response Specification. For research/an
 
 ### Field Specifications
 
-**requiresTestReview**: Set to `true` when the task added or updated integration tests or E2E tests. Set to `false` for unit-test-only tasks or tasks with no tests.
+**requiresTestReview**: Set to `true` for added, modified or deleted integration/E2E tests, otherwise `false`.
 
 **newTestsPassed**: Set to `true` only for an observed passing test run. Use `false` with the exact result in `runnableCheck` when tests fail or the environment prevents execution.
 
