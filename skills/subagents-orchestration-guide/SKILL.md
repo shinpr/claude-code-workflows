@@ -134,7 +134,7 @@ The active workflow's input contract is already optimized to provide the special
 
 ## Handling Requirement Changes
 
-Use create mode for initial documents. For requirement-driven revisions, invoke the owning document specialist in `update` mode and add history:
+Use create mode for initial documents. For requirement-driven revisions, invoke the owning document specialist in `update` mode. Maintain version or history entries only when required by the applicable document template or project conventions.
 
 - **work-planner**: update only before execution
 - **technical-designer / prd-creator**: update affected documents, then invoke document-reviewer
