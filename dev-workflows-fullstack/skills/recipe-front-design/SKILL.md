@@ -146,7 +146,7 @@ Invoke `dev-workflows-fullstack:document-reviewer` with exact inputs: `doc_type:
 - `needs_revision`: apply Review Resolution, update through a fresh technical-designer-frontend invocation using the existing path and complete applied findings, then re-review with `prior_feedback`.
 - `rejected`: resolve technical governing-source conflicts through Review Resolution; ask the user only when the outcome, desired-future requirements, and non-goals cannot all remain true and the user must choose which changes.
 
-Invoke `dev-workflows-fullstack:design-sync` with `source_design` as the returned Design Doc path unchanged, apply Review Resolution to actionable conflicts, and report `SKIPPED` distinctly when only one Design Doc exists.
+Invoke `dev-workflows-fullstack:design-sync` once with `source_design` as the returned Design Doc path unchanged. Apply Review Resolution to conflicts and proceed directly to design approval once the document owners complete all `apply` corrections. Report `SKIPPED` distinctly when only one Design Doc exists.
 
 Present the applicable UI Spec, Design Doc, accepted ADR paths, resolved limitations/declines, and sync result. `[Stop: Design approval]`.
 

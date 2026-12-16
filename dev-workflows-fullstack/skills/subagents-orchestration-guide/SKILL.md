@@ -70,7 +70,7 @@ Continue incomplete implementation while repository evidence supplies an action 
 
 ### Review Resolution
 
-Apply `references/review-resolution.md` to actionable deliverable-review findings. The orchestrator decides dispositions, validates results, and routes work; the named specialist produces or changes deliverables.
+Apply `references/review-resolution.md` to actionable deliverable-review findings. Treat a design choice as binding only to the extent that narrowing or removing it would violate a requirement, preserved contract, or repository rule. The orchestrator decides dispositions, validates results, and routes work; the named specialist produces or changes deliverables.
 
 ### Lite Mode
 
@@ -162,7 +162,7 @@ Rules:
 - Resolve code-verifier discrepancies through Review Resolution before invoking document-reviewer; pass the exact HC-04 inputs rather than a narrative evidence bundle
 - An applied `unverified` discrepancy returns through a fresh owning technical-designer update invocation. Capability probing is reserved for the designer's review-triggered gate, with that fresh designer as the sole correction specialist
 - Fullstack layer sequencing is defined only in `references/monorepo-flow.md`
-- `design-sync` is required whenever multiple Design Docs exist
+- When multiple Design Docs exist, run `design-sync` once. Send `apply` conflicts to the affected document owners. The check ends when each conflict is declined or corrected in every affected document
 - When creating or materially updating a Medium/Large Work Plan, run document-reviewer (doc_type WorkPlan) and Review Resolution through correction re-review, its parent requirement or authority exits, and convergence before presenting the plan for batch approval. Existing-plan build entry follows the phase acceptance rule in Explicit Stop Points.
 
 Start the applicable Structural Scale flow at the user-requested phase. Before reporting completion, verify the artifacts and results required by every applicable phase from that entry point through completion, and complete any missing work within those phases. Return to an earlier phase when a material change invalidates its outcome, using Handling Requirement Changes.
@@ -291,7 +291,7 @@ Before post-implementation verifiers, collect retained verification limitations 
 ### HC-03b: applied design-evidence finding → technical-designer
 - Invoke the owning designer as a fresh `update` call with the existing Design Doc path and complete `correction_findings` objects copied verbatim with only their `apply` dispositions added.
 - The existing artifact carries approved requirements, accepted decisions, prior evidence, and unaffected design context. Keep the handoff limited to the artifact path and unchanged applied findings.
-- The designer applies its review-triggered bounded self-verification gate, updates the artifact or returns the exact unresolved premise, and the orchestrator reruns the originating verifier or reviewer.
+- The designer applies its review-triggered bounded self-verification gate and updates the artifact or returns the exact unresolved premise. After correction, rerun the originating code-verifier or document-reviewer. For design-sync, finish when all applied conflicts are corrected.
 
 ### HC-04: code-verifier + codebase-analyzer → document-reviewer
 - Keep verifier discrepancies unchanged so correction and review remain traceable to observed evidence rather than orchestrator-authored design instructions.

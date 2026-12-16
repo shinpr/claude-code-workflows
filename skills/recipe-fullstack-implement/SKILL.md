@@ -64,7 +64,7 @@ Key points to enforce as the orchestrator runs the flow:
 - Create separate Design Docs per layer (see monorepo-flow.md "Layer Context in Design Doc Creation")
 - Frontend Design Doc references an applicable approved UI Spec and reuses applicable ui-analyzer output produced earlier in the flow
 - Execute document-reviewer once per Design Doc (separate invocations)
-- Run design-sync for cross-layer consistency verification
+- Run design-sync once across layers. Apply Review Resolution to conflicts and proceed directly to design approval once the document owners complete all `apply` corrections
 - Pass all Design Docs to work-planner (subagent_type: "dev-workflows:work-planner") with vertical slicing instruction
 - Pass the Work Plan to document-reviewer (`doc_type: WorkPlan`) and request batch approval after Review Resolution converges and governing-source conflicts are resolved
 

@@ -27,7 +27,7 @@ This reference defines the orchestration flow for one feature spanning backend a
 | 11 | technical-designer-frontend | Frontend Design Doc with backend contracts, applicable UI Spec, and accepted ADR constraints | Frontend Design Doc |
 | 12 | code-verifier ×2 + orchestrator | Verify each Design Doc and apply Review Resolution | Resolved verification evidence |
 | 13 | document-reviewer ×2 | Review each Design Doc with resolved verification evidence | Reviews |
-| 14 | design-sync | Cross-layer consistency verification **[Stop when conflicts remain after Review Resolution]** | Sync status |
+| 14 | design-sync | Check cross-layer consistency once and resolve conflicts **[Stop: Design approval]** | Sync status |
 | 15 | acceptance-test-generator | Integration/E2E skeletons selected from cross-layer contracts | Test skeletons |
 | 16 | work-planner | Work plan from both Design Docs | Work Plan |
 | 17 | document-reviewer | Work Plan review **[Stop: Batch approval]** | Approval |
@@ -115,7 +115,7 @@ Apply `code:` and `ui:` prefixes to respective Fact Disposition IDs. The fronten
 
 Keep verifier observations unchanged so corrections remain traceable to observed evidence rather than orchestrator-authored design instructions. Invoke code-verifier once per Design Doc with `doc_type: design-doc`; apply Review Resolution independently, forward each `apply` discrepancy verbatim with only its disposition, and rerun the affected verifier with its previous complete result, dispositions, and correction diff or paths as `prior_feedback`. Build one `verification_evidence` object per Design Doc from the latest result. Invoke document-reviewer with `review_context: creation`, `verification_evidence`, the same unchanged `codebase_analysis` and optional unchanged `ui_analysis`, original requirements as `requirements_verbatim`, and `requirement_context` in the exact form fixed by the orchestration guide.
 
-After both document reviews permit approval, invoke design-sync with `source_design` as the frontend Design Doc path because it consumes backend integration contracts. Apply Review Resolution to actionable conflicts before the design approval stop.
+After both document reviews permit approval, invoke design-sync once with `source_design` as the frontend Design Doc path because it consumes backend integration contracts. Apply Review Resolution to conflicts. Once the affected document owners complete all `apply` corrections, proceed directly to the design approval stop.
 
 ## Test Skeleton and Work Planning
 
