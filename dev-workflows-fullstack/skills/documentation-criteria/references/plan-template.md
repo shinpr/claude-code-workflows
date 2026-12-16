@@ -30,7 +30,7 @@ Whole-repository quality assurance stays outside the plan as a separate executio
   - **Scope**: [responsibility, component, or expected files]
   - **Depends on**: none | [task IDs]
   - **Executor lane**: backend|frontend
-  - **Verification**: [Governing verification method or repository command]
+  - **Verification**: [Verification method or command, including assigned cases and original skeleton paths when applicable]
   - **Primary failure**: [optional: most material false-green state]
   - **Observable check**: [optional: smallest check that detects the primary failure]
 
@@ -43,7 +43,7 @@ Whole-repository quality assurance stays outside the plan as a separate executio
   - **Scope**: [responsibility, component, or expected files]
   - **Depends on**: [task IDs]
   - **Executor lane**: backend|frontend
-  - **Verification**: [Governing verification method or repository command]
+  - **Verification**: [Verification method or command, including assigned cases and original skeleton paths when applicable]
   - **Primary failure**: [optional]
   - **Observable check**: [optional]
 

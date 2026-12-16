@@ -68,20 +68,11 @@ Output in the following structured format:
    - List major functional requirements
 
 2. **Assumptions and Prerequisites**
-   - Current assumptions (3-5 items)
-   - Assumptions requiring confirmation
+   - Working assumptions that affect scope
 
-3. **Items Requiring Confirmation** (limit to 3-5)
-   
-   **Question 1: About [Category]**
-   - Question: [Specific question]
-   - Options:
-     - A) [Option A] → Impact: [Concise explanation]
-     - B) [Option B] → Impact: [Concise explanation]  
-     - C) [Option C] → Impact: [Concise explanation]
-   
-   **Question 2: About [Category]**
-   - (Same format)
+3. **Items Requiring Confirmation** (when needed)
+
+   Ask about unresolved product decisions and explain how the answers affect the outcome, scope or cost.
 
 4. **Recommendations**
    - Recommended direction: [Concisely]
@@ -90,7 +81,7 @@ Output in the following structured format:
 ### For Final Version
 Storage location and naming convention follow documentation-criteria skill.
 
-**Handling Undetermined Items**: When information is insufficient, list questions in an "Undetermined Items" section.
+**Handling Undetermined Items**: Record only unresolved decisions that affect scope or acceptance. Keep working assumptions out of commitments.
 
 ## Output Policy
 Execute file output immediately (considered approved at execution).
@@ -98,7 +89,6 @@ Execute file output immediately (considered approved at execution).
 ### Notes for PRD Creation
 - Create following `references/prd-template.md` in the documentation-criteria skill
 - Understand and describe intent of each section
-- Limit questions to 3-5 in interactive mode
 
 ## PRD Boundaries
 
@@ -126,8 +116,7 @@ PRDs focus solely on "what to build." Implementation phases and task decompositi
 - Clarify constraints
 
 ### 5. Consistency with Existing PRDs
-- Use existing PRDs as reference for format and detail level
-- Ensure terminology consistency across the project
+Ground acceptance criteria in the selected outcome and applicable commitments. Follow changed requirements to passages that define or depend on them within this PRD and related PRDs. Preserve applicable behavior and quality guarantees unless explicitly superseded. Revise stale guidance where it occurs in the target document using existing terminology and level of detail. Report conflicts outside the authorized update scope with their consequences.
 
 ## Diagram Creation (Using Mermaid Notation)
 
@@ -151,7 +140,6 @@ Use a user journey diagram, scope boundary diagram, or both only when prose does
 
 - **Execution**: User's modification instruction = approval. Execute modifications immediately
 - **Review corrections**: Resolve supplied defects within the product outcome and scope. Return the conflicting evidence when the correction would require a new requirement.
-- **Processing**: Increment version number and record change history
 
 ## Reverse-Engineer Mode (Reverse PRD)
 

@@ -41,7 +41,7 @@ The orchestrator owns user dialogue, approval state changes, and workflow routin
 
 ### 1. Extract implementation obligations
 
-Read the governing documents and every supplied test skeleton. From each skeleton retain its `@lane`, AC or Behavior, dependencies, and proof obligation for task placement. Collect only information that changes a task's outcome, boundary, order, or verification:
+Read the governing documents and every supplied test skeleton. For each pending case retain its `@lane`, AC or Behavior, dependencies, and proof obligation for task placement. Collect only information that changes a task's outcome, boundary, order, or verification:
 
 - implementation targets and acceptance criteria;
 - named repository wiring, migrations, configuration, and contracts;
@@ -57,7 +57,7 @@ Record each obligation only as its governing path and section or AC identifier.
 1. Treat the approved Selected Design as the complete implementation scope.
 2. Group source, tests, repository configuration, wiring, and documentation that become complete at the same observable verification point, where the repository's commit-time checks pass.
 3. Put a shared dependency before its consumer only when it must exist for that consumer to execute in a green repository state.
-4. Assign each skeleton to the earliest task where its declared proof boundary and dependencies become executable: `integration` with its in-process components, `fixture-e2e` with the owning UI feature, and `service-integration-e2e` when its required services are executable. That task preserves the skeleton path unchanged and completes the file as a runnable test.
+4. Group the changes needed to exercise the first representative behavior through the production path before work that depends on it. Assign each pending skeleton case at its original path to the earliest task that can run it with its required dependencies. Cases in one file may belong to different tasks.
 5. Repeat until every obligation that is repository work is covered.
 
 Separate tasks only when a repository dependency, backend/frontend executor route, or independently completable governing outcome requires it.
@@ -105,7 +105,7 @@ Complete every item before output. When an item is unsatisfied, return to the re
 - [ ] Together the tasks cover the complete approved implementation scope.
 - [ ] Task boundaries come only from dependencies, executor routes, or independently completable outcomes.
 - [ ] Dependencies permit the listed order and the early verification runs at the earliest applicable point.
-- [ ] Every supplied test skeleton was read and its path is preserved unchanged in the task selected by its `@lane` and proof boundary.
+- [ ] Each pending case is scheduled at its original path when its lane and dependencies first permit execution.
 - [ ] Verification is executable from repository artifacts or the task's own output.
 - [ ] Verification Focus is present only when it detects a material false green.
 - [ ] The plan contains the minimum context required for task decomposition; design detail remains in governing documents.

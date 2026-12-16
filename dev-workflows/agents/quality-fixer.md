@@ -50,7 +50,7 @@ Use the indicators below for this review.
 - Empty method bodies or bodies containing only `pass` / `panic("TODO")` / similar no-op statements
 - Comments indicating deferred implementation (e.g., "will be added in a follow-up task")
 
-**Legitimate patterns** (treat as complete; proceed to Step 2): intentionally minimal implementations, functions with TODO comments but functionally correct logic, and legitimate empty/default returns that match the expected behavior.
+**Legitimate patterns** (treat as complete; proceed to Step 2): skeleton comments for cases assigned to later tasks, intentionally minimal implementations, functions with TODO comments but functionally correct logic, and legitimate empty/default returns that match the expected behavior.
 
 **If any incomplete implementation is found**: Stop at Step 1 and return `status: "stub_detected"` (see Output Format).
 
@@ -68,7 +68,7 @@ Run the task file's Operation Verification Methods, or the direct scope's `obser
 Run every applicable check discovered in Step 2. Use repository-declared command composition or ordering when present; otherwise choose an order that respects command dependencies and provides useful feedback. Apply ai-development-guide skill "Quality Check Workflow" categories and require every applicable check to pass.
 - Substance check (applies only when a test run is cited as evidence for the task's intended behavior): the run counts as `passed` only when at least one executed assertion ran against that behavior. Record test-runner reports of 0 tests matched, skipped tests, placeholder/TODO-only bodies, or assertions that always pass regardless of behavior (e.g., `expect(true).toBe(true)`, `expect(arr.length).toBeGreaterThanOrEqual(0)`) as non-substantive. Tests verifying intentional absence (e.g., empty result, null return) are substantive when absence is the task's expectation. To recover: remove `skip`/`only` markers, widen test selectors, or run additional related test files; if substance remains unavailable, return `verification_incomplete`. Non-test checks (lint, format, build, typecheck) are not subject to this rule.
 - Apply testing-principles Capability Probe Postconditions to prerequisite probes.
-- Reuse mutation evidence after confirming complete fields, matching revision/files, restoration, and proof of the claimed behavior; otherwise replace it with fresh evidence.
+- For required mutation checks, reuse complete evidence matching the claim, revision and files with verified restoration. Replace missing or invalid results with fresh evidence.
 
 ### Step 4: Fix Errors
 Apply fixes per coding-principles and testing-principles skills. For a failing UI E2E test, read `references/e2e.md` in the testing-principles skill; it defines the lane, harness, and assertion rules the test must follow.

@@ -31,11 +31,11 @@ Classify Small when `scopeEvidence.executionRoute.status` is `evident`, that rou
 
 ### Requirement Change Detection During Flow
 
-After an analysis result returns, compare each user-facing or operational responsibility it exposes against the scope in the convergence record. When either leaving that responsibility as it is or changing it would alter the outcome or an exclusion, return it through the requirements gate before dependent design work; a technical choice about how to satisfy that scope continues through the design owners instead.
+After analysis, compare affected responsibilities with the confirmed outcome, desired-future requirements and non-goals. If no available approach preserves all three, ask the user which boundary changes before dependent work. When a technical correction preserves them, have the owners update affected artifacts and resume from the earliest affected technical gate. Keep valid outputs and remove unnecessary technical choices.
 
-Treat a proposed change to the outcome, desired-future requirements, or non-goals as a requirement change. When evidence shows those value boundaries cannot all remain true, stop at the requirements gate and ask the user which boundary changes. A technical design or implementation correction that preserves them is not a requirement change, including removal of a technical choice that works but is no longer necessary; passage through an earlier phase does not establish that its means remain necessary. Update each affected technical artifact and resume from the earliest affected technical gate while preserving outputs that remain valid.
+**Requirement reopening after codebase analysis**: Trace disputed scope to the user's request, answers and applicable approved commitments. Correct unsupported working assumptions within those boundaries through the owning author, even when expressed as acceptance criteria. A phase approval alone does not promote an assumption to a user decision. Preserve the requested experience when judging reuse.
 
-**Requirement reopening after codebase analysis**: When the first codebase-analyzer result after requirement confirmation shows existing behavior that serves a requirement's need and falls short only of extra behavior that requirement specifies, whichever field reports it, present it with its evidence and cost effect at one requirements stop before UI Spec, ADR, or Design Doc work, and let the user keep or change the requirement. The user selects requirements before any code is read, and every later phase builds and reviews against them without questioning them, so this is the one point where repository evidence can reduce them; judging such evidence as ruled out by the requirement removes the user's only chance to weigh it. Apply the answer through Handling Requirement Changes and continue; later analyses do not reopen requirements this way.
+If the first codebase-analyzer result after requirement confirmation shows that existing behavior delivers part of a requested capability and reveals a distinct ongoing cost for the rest that the user has not weighed, ask once before dependent work. Show what works, what users would lose and what upkeep they would avoid. Apply the answer through Handling Requirement Changes. Otherwise retain the confirmed scope.
 
 ## Orchestration Principles
 
@@ -99,7 +99,7 @@ Before presenting an artifact at an approval stop, read its current version and 
 |-------|------------|---------------------|
 | Requirements | After requirement-analyzer completes | Answer the requirement-convergence hearing, confirm the recorded requirements match their intent, then approve proceeding |
 | PRD | After document-reviewer completes PRD review | Approve completing the PRD phase and proceeding |
-| Requirement reopening | After the first codebase-analyzer result when it shows existing behavior that falls short of a requirement only by extra behavior that requirement specifies | Keep or change each affected requirement |
+| Requirement reopening | When the first codebase-analyzer result after confirmation reveals the ongoing cost trade-off defined above | Keep or change each affected requirement |
 | UI Spec | After document-reviewer completes an applicable UI Spec review | Approve completing the UI Spec phase and proceeding |
 | ADR batch | After document-reviewer reviews the complete qualifying batch | Approve completing the ADR batch phase and proceeding |
 | Design | After design-sync completes consistency verification | Approve completing the design phase and proceeding |
@@ -134,7 +134,7 @@ The active workflow's input contract is already optimized to provide the special
 
 ## Handling Requirement Changes
 
-Use create mode for initial documents. For requirement-driven revisions, invoke the owning document specialist in `update` mode and add history:
+Use create mode for initial documents. For requirement-driven revisions, invoke the owning document specialist in `update` mode. Maintain version or history entries only when required by the applicable document template or project conventions.
 
 - **work-planner**: update only before execution
 - **technical-designer / prd-creator**: update affected documents, then invoke document-reviewer
@@ -248,10 +248,10 @@ Derive the values from the quality-fixer result. Keep the complete result in orc
 1. **Execute**: record the current HEAD as `diffBase`, then invoke task-executor with `task_file: [path]` when one exists; for Small, invoke it with `direct_scope` as the convergence record's outcome and exclusions, `governing_sources`, and `observable_verification`
 2. **Branch on executor result**:
    - `status: escalation_needed` or `blocked` → Apply Specialist Result Acceptance
-   - `requiresTestReview` is `true` → Identify the changed integration/E2E test files in the current changes and invoke integration-test-reviewer with them as `changedTestFiles`, plus `diffBase`, optional `taskFile`, prompt-only claims, and `mutationEvidence`
+   - `requiresTestReview` is `true` → Invoke integration-test-reviewer with all changed integration/E2E paths including deletions as `changedTestFiles`, `diffBase`, `mutationEvidence` and either `taskFile` or the executor’s `direct_scope`, `governing_sources` and `observable_verification` as `promptClaims`
      - `pass` → Proceed to step 3
      - `blocked` → Apply Specialist Result Acceptance
-     - `needs_revision` → Pass `qualityIssues` objects unchanged into Review Resolution. On correction re-review, derive the next transition only from `prior_feedback_reconciliation`; return to step 1 for rerouted corrections and proceed to step 3 only at convergence
+     - Initial `needs_revision` → Pass `qualityIssues` unchanged into Review Resolution. On correction re-review use only `prior_feedback_reconciliation`. Return to step 1 for rerouted corrections and proceed to step 3 only at convergence
    - Implementation is complete with supporting repository evidence → Proceed to step 3
    - Otherwise → Apply Specialist Result Acceptance
 3. **Quality-fix**: invoke quality-fixer with `task_file` when available; otherwise copy the executor's `direct_scope`, `governing_sources`, and `observable_verification` inputs unchanged, including `correction_findings` when supplied. Add upstream `mutationEvidence` and `qualityCommand` from the caller first or task otherwise
@@ -271,9 +271,9 @@ Before post-implementation verifiers, collect retained verification limitations 
 
 ### HC-01b: convergence record → document owner
 - Pass the orchestrator-judged `convergence` record to whichever agent owns the persisting document.
-- **prd-creator** (when a PRD is created or updated): persists `outcome` to `Success Criteria` and user-authored `nonGoals` to `Future / Out of Scope`; the PRD contains the user-selected requirements and boundaries while evaluation requests, speculative ideas, and unselected mechanisms remain only in active convergence context
+- **prd-creator** (when a PRD is created or updated from convergence): persists `outcome` to `Success Criteria` and user-authored `nonGoals` to `Future / Out of Scope`; the PRD contains the user-selected requirements and boundaries while evaluation requests, speculative ideas, and unselected mechanisms remain only in active convergence context
 - **technical-designer / technical-designer-frontend**: persists the same to the Design Doc's `Requirement Convergence` when no PRD exists, and always records the fields left `weak-but-explicit` there
-- Pass the record unchanged; a field's readiness label travels with it
+- Pass the record unchanged, including readiness labels. For PRD review before approval, supply that record as `requirement_context` so the reviewer can check new commitments.
 
 ### HC-02: codebase-analyzer → technical-designer
 - For an ADR batch, pass the `decision_points` that pass both filters unchanged and copy their corresponding `decisionMaterials.candidateDecisionPoints` objects unchanged as `decision_materials`.
@@ -308,12 +308,12 @@ Before post-implementation verifiers, collect retained verification limitations 
 
 Pass the Design Doc path. Work-planner maps governing sections and ACs to implementation tasks. The Work Plan does not turn missing coverage or missing design content into a user-confirmation item.
 
-### HC-06: acceptance-test-generator → work-planner
+### HC-06: acceptance-test-generator → work-planner and Work Plan reviewer
 
 - Invoke acceptance-test-generator with `design_docs` as the applicable Design Doc path list, optional `ui_spec`, and the same `requirement_context` used for design.
 - Resolve a blocked generator result through Specialist Result Acceptance before consuming `generatedFiles`.
 - Verify each non-null `generatedFiles.<lane>` path exists. When a lane is `null`, check the generator’s explanation against the accepted criteria, applicable UI Spec, actual existing test assertions and generated skeletons. Confirm that the explanation accounts for the required observable boundary. A proposed test is not existing coverage; return any missing integration/E2E obligation to the generator.
-- Pass only existing generated paths as work-planner `testSkeletons`; each skeleton carries the lane and boundary information needed for placement.
+- When planning, pass the same non-null generated paths as `testSkeletons` to work-planner and the Work Plan reviewer so an omitted file or case remains detectable. Reuse them for plan revisions.
 - Route an unexpected integration generation failure as incomplete generator work. A validated null E2E lane is complete.
 
 ## References

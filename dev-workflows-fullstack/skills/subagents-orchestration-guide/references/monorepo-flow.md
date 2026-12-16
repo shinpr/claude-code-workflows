@@ -121,9 +121,9 @@ After both document reviews permit approval, invoke design-sync once with `sourc
 
 Pass both Design Doc paths as `design_docs`, the applicable `ui_spec`, and the same `requirement_context` used for design to acceptance-test-generator. Follow parent HC-06 for generated-path and empty-lane coverage checks before planning. Empty optional lanes are valid when the accepted Design Doc proof obligations, candidate filtering, and generated result together show that no selected boundary belongs in that lane.
 
-Pass both Design Docs, the applicable UI Spec, applicable PRD, and generated skeleton paths to work-planner. Compose phases around shared backend/frontend verification points. The generated skeleton file is consumed by the earliest task where its declared boundary becomes executable.
+Pass both Design Docs, the applicable UI Spec, applicable PRD, and generated skeleton paths to work-planner. Compose phases around shared backend/frontend verification points. Apply work-planner’s case placement rule across layers.
 
-When creating or materially updating the Work Plan, review it with `doc_type: WorkPlan`, apply Review Resolution through work-planner, and stop for batch approval only after the review converges. Existing-plan build entry follows the parent guide's phase acceptance rule.
+When creating or materially updating the Work Plan, review it with `doc_type: WorkPlan` and the same `testSkeletons` per HC-06, apply Review Resolution through work-planner, and stop for batch approval only after the review converges. Existing-plan build entry follows the parent guide's phase acceptance rule.
 
 ## Task Materialization and Execution
 

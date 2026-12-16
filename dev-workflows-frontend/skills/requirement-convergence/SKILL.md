@@ -32,16 +32,9 @@ Judgment rules per field: [references/criteria.md](references/criteria.md).
 
 Run the hearing after scope analysis has produced the facts needed to judge the convergence fields. The workflow using this skill owns the interaction method and routing; this skill defines the hearing content and pass conditions.
 
-Register these steps before starting and record each step's evidence as it completes:
+Resolve questions from the user's words, approved commitments and repository evidence first. Keep non-blocking unknowns with the cost evidence. Ask only for unresolved user decisions needed to satisfy the field criteria, including the user's exclusions or confirmation of none.
 
-| Step | Action | Completion evidence |
-|------|--------|---------------------|
-| 1 | Render the Scope Confirmation below, asking only about the fields below `ready` | Each fact cites the analysis output it came from, and **User decisions** holds one question per field below `ready` |
-| 2 | Record each answer as that field's value | The value uses wording the user supplied, not wording the hearing offered |
-| 3 | Re-ask once when a recorded value still fails its pass condition, then mark the field `weak-but-explicit` when the user agrees to leave the second answer as it stands | Two recorded answers, or the user's agreement to stop |
-| 4 | Hand the record to the step that judges the fields | An updated record returned from that step |
-
-Step 2's evidence is what keeps the hearing reviewable: a value restating the hearing's own candidates fails it, so the user's judgment survives however the question was put.
+Record the user's own answer in each affected field. If a required decision remains open, clarify it once. Only the user's explicit agreement to leave it unresolved permits `weak-but-explicit`.
 
 ## Scope Confirmation
 
@@ -49,14 +42,14 @@ Render this shape at every requirements confirmation stop, whether or not the he
 
 | Section | Contents |
 |---------|----------|
-| **User-selected scope** | The requirements and exclusions the user has already selected, in the user's wording |
-| **Decision evidence** | Each material observed fact with its source, followed by what that fact can change about scope, outcome, or cost |
-| **User decisions** | One question per convergence field below `ready` (Hearing Protocol Step 1), followed by the scope, outcome, or cost effects of its materially different answers |
+| **User-selected scope** | The user's requirements and exclusions in their wording. When the extent of a redesign affects the outcome, distinguish what must stay from what may change |
+| **Decision evidence** | Material facts with sources and effects on scope, outcome or cost. Label working assumptions separately |
+| **User decisions** | Each open user decision and how the answers affect scope, outcome or cost |
 | **Workflow** | Rough cost band with the unknowns that remain, Structural Scale, and the selected document and workflow route |
 
 Keeping the first three sections separate is what makes the decision informable: merged, the reader cannot tell which line is the user's own selection, which is a repository observation, and which is still open.
 
-Only an explicit user answer moves an item from **User decisions** into **User-selected scope**. Because Step 2 records the user's own wording, pose each open decision as a question and let the user supply its answer. The orchestrator owns **Workflow** and presents it as a selected route.
+Only an explicit user answer moves an item from **User decisions** into **User-selected scope**. The orchestrator owns **Workflow** and presents it as a selected route.
 
 ## Storage Protocol
 

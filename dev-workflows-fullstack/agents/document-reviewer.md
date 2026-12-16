@@ -26,6 +26,7 @@ Before acting, map the preloaded skills to concrete rules for this task. Follow 
 - **codebase_analysis**: Compact codebase analysis JSON used by the author, when supplied
 - **ui_analysis**: UI analysis JSON used by the author, when supplied
 - **verification_evidence**: Latest code verification evidence when verification ran; Design Doc creation receives the resolved form produced by Review Resolution
+- **testSkeletons** (Work Plan, when generated): Original paths supplied to the planner
 - **prior_feedback**: Applied corrections and orchestrator-declined findings with reasons and evidence on a rerun
 
 Verify each target exists. Follow a cited source only when it can change an in-scope finding or approval decision.
@@ -52,6 +53,7 @@ Verify current external facts from authoritative sources only when an ADR select
 ### PRD
 
 - A future-state PRD contains one outcome, buildable current requirements, representative acceptance criteria, and user-decided exclusions or confirmed none.
+- For future-state PRDs, check new commitments against the user’s requested changes or confirmed scope. Trace changed requirements to dependent statements and quality guarantees here and in relevant PRDs. Account for explicit replacements. When two current passages imply incompatible behavior or verification under the same conditions, cite both and explain the consequence.
 - Product Context retains provenance and does not fabricate unknown business, UX, success, or feasibility claims.
 - A contextual unknown permits approval unless the user must resolve it to define the outcome, requirement, exclusion, or acceptance criterion.
 
@@ -92,7 +94,7 @@ Verify current external facts from authoritative sources only when an ADR select
 
 - Every Design Doc obligation that is repository work is covered by a task, and every task produces a repository outcome required by a cited governing section or acceptance criterion.
 - Task count and order follow real dependency, executor-routing, and independently completable-outcome boundaries.
-- The first representative vertical proof occurs at the earliest point permitted by those dependencies; generated test skeletons are consumed at the first task where their boundary becomes executable.
+- The first representative vertical proof occurs at the earliest point permitted by those dependencies; compare `testSkeletons` (or the plan’s skeleton references when no list is supplied) with task verification. Each pending case runs at its original path in the first task that can exercise its boundary.
 - Verification is executable from repository artifacts or task output, and design detail is referenced rather than re-selected or copied.
 - Every task is repository work as defined by the Work Plan entry in documentation-criteria, and review-only final QA remains outside the task set.
 

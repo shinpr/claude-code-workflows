@@ -52,7 +52,7 @@ For each task:
 
 The task file points to authoritative governing content instead of reproducing it. The executor reads every Investigation Target before implementation.
 
-Preserve the path of an existing generated test skeleton named by the Work Plan, and its completion, in the task outcome and completion criteria.
+Carry the assigned cases and original skeleton paths into the task outcome and completion criteria.
 
 ### 4. Preserve verification intent
 
@@ -88,7 +88,7 @@ Complete every item before output. When an item is unsatisfied, return to the re
 - [ ] Every source citation is preserved unchanged.
 - [ ] Every source task appears exactly once.
 - [ ] Generated outcomes are subsets of approved Work Plan outcomes.
-- [ ] Dependencies, executor lanes, and test skeleton paths are copied unchanged.
+- [ ] Dependencies, executor lanes, assigned cases and skeleton paths are copied unchanged.
 - [ ] Target and investigation context is concrete enough for the executor to start.
 - [ ] No governing technical content is copied or reinterpreted in the task file.
 - [ ] Every task produces a repository implementation outcome.
