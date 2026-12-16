@@ -112,11 +112,11 @@ Run this step only when the user routed at least one finding to `d`. When no `d`
    - `prompt`: "Review updated Design Doc at [path] for consistency and completeness. doc_type: DesignDoc. review_context: update."
    - Run the Review Resolution Gate through its correction re-review and convergence transitions, using technical-designer-frontend for rerouted corrections. Proceed only at its convergence condition.
 
-3. When more than one Design Doc exists under `docs/design/`, invoke design-sync:
+3. When more than one Design Doc exists under `docs/design/`, invoke design-sync once:
    - `subagent_type`: "dev-workflows-fullstack:design-sync"
    - `description`: "Cross-DD consistency check"
    - `prompt`: "source_design: [updated DD path]"
-   - When `sync_status: CONFLICTS_FOUND`, apply the Review Resolution Gate and follow its bounded verifier handoff and convergence rules.
+   - When `sync_status: CONFLICTS_FOUND`, apply the Review Resolution Gate. Send only `apply` conflicts to the affected documents’ owners. Once those corrections are complete, continue directly to item 4.
 
 4. After Step 5 completes:
    - If the user selected `d` for all findings (no `c` routes) → skip Steps 6-7, proceed to Step 8 for re-validation

@@ -166,14 +166,14 @@ For each type, review consistency of the changed sections and their dependent st
 
 ### Step 6: Consistency Verification and Final Approval `[Stop: Final approval]`
 
-**For Design Doc only**, invoke design-sync first:
+**For Design Doc only**, invoke design-sync once:
 ```
 subagent_type: design-sync
 description: "Verify consistency"
 prompt: "source_design: [path from Step 1]"
 ```
 
-When conflicts are detected, apply the Review Resolution Gate and follow its bounded verifier handoff and convergence rules, returning selected corrections to Step 4 for the owning document.
+Apply the Review Resolution Gate to conflicts. Use Step 4 for each document with `apply` findings. Once those corrections are complete, return directly to final approval here.
 
 **For every document type**, present the updated document, the review outcome, any resolved declines, and the sync result when one ran. This is the only approval gate in the flow: wait for the user's decision before completing.
 

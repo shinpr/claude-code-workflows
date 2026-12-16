@@ -22,15 +22,13 @@ The source document selects the comparison scope, not the winning value. Governi
 
 Group all passages that depend on one decision into one finding, even across files. Split findings when the orchestrator could reasonably apply one and decline another.
 
-When `prior_feedback` (previous complete result, dispositions and correction diff or paths) is supplied, replace the initial survey with a check of the prior conflicts and source claims whose evidence or meaning the correction directly changed. Use the correction diff or paths to establish that link, carry unaffected result evidence forward, and report a new conflict only when the correction caused it.
-
 ## Output
 
 Return structured Markdown. Give each finding a distinct ID and include all evidence needed to judge it.
 
 ```markdown
 source_design: [path]
-analyzed_docs: [distinct comparison documents including carried-forward evidence]
+analyzed_docs: [distinct comparison documents checked]
 sync_status: [CONFLICTS_FOUND | NO_CONFLICTS | SKIPPED]
 total_conflicts: [number of findings]
 limitations: [unreadable paths or other material evidence gaps, if any]
