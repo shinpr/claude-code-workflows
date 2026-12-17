@@ -1,5 +1,7 @@
 # [Feature Name] Design Document
 
+Use the sections and rows needed for review, implementation, and verification. Cover boundaries the change modifies, newly relies on, or puts at risk. When one heading covers related decisions, keep them together. Cite the governing section of this or another approved document for details already established. Keep required evidence and explicit N/A entries where specified.
+
 ## Overview
 
 [Explain the purpose and overview of this feature in 2-3 sentences]
@@ -53,18 +55,17 @@ Include only when a fresh review-triggered design update executed a capability p
 | [finding ID] | [exact premise] | [bounded method and consumer-visible postcondition] | [observed result] | [remaining limitation that constrains the design effect, or None] | [Selected Design change or confirmation] |
 
 #### Quality Assurance Mechanisms
-How quality is enforced in the change area. Each item is either adopted (will be enforced during implementation) or noted (observed but not adopted, with reason).
+Record how applicable checks and domain constraints affect the design or its verification. Group checks only when they share a source, scope, and adoption decision.
 
-- [ ] [Tool/check name] — Enforces: [what] — Config: [path] — Covers: [file paths/patterns, or "project-wide"] — Status: `adopted` / `noted (reason)`
-- [ ] [Domain-specific constraint] — Enforces: [what] — Source: [path] — Covers: [file paths/patterns, or "project-wide"] — Status: `adopted` / `noted (reason)`
+- [ ] [Check or constraint] — Enforces: [what] — Source: [path] — Covers: [scope] — Status: `adopted` (enforced during implementation) / `noted (reason)`
 
 ### Problem to Solve
 
 [Specific problems or challenges this feature aims to address]
 
-### Current Challenges
+### Current Challenges (when the cause or constraints need separate explanation)
 
-[Current system issues or limitations]
+[Existing behavior or limitations that constrain the solution]
 
 ### Requirements
 
@@ -109,10 +110,6 @@ Keep the smallest representative set of observable behaviors that has a stable r
 |------|------|-------------|
 | Existing | src/[actual-path] | [Current implementation] |
 | New | src/[planned-path] | [Planned new creation] |
-
-### Integration Points (Include even for new implementations)
-- **Integration Target**: [What to connect with]
-- **Invocation Method**: [How it will be invoked]
 
 ### Code Inspection Evidence
 
@@ -164,9 +161,11 @@ Add an architecture or data-flow Mermaid diagram only when the changed relations
 
 ### Integration Points List
 
-| Integration Point | Location | Old Implementation | New Implementation | Switching Method | Verification Method |
-|-------------------|----------|-------------------|-------------------|------------------|-------------------|
-| [Integration Point] | [Class/Function] | [Existing Process or N/A] | [New Process] | [DI/Factory/config/etc.] | [How to verify this switching works] |
+Identify each target and how it is invoked, including for new implementations. A single connection can use prose covering the same details.
+
+| Target | Location and Invocation | Old Implementation | New Implementation | Switching Method | Verification Method |
+|--------|-------------------------|--------------------|--------------------|------------------|---------------------|
+| [Integration target] | [Where and how it is called] | [Existing process or N/A] | [New process] | [How the connection takes effect] | [How to verify it works] |
 
 ### Main Components
 
@@ -235,13 +234,13 @@ System Invariants:
   - [Conditions that hold in any state]
 ```
 
-### UI Error State Design (when feature includes frontend)
+### UI Error State Design (when loading, empty, error, or partial results affect the change)
 
 | Component / Screen | Loading | Empty | Error | Partial |
 |-------------------|---------|-------|-------|---------|
 | [Component name] | [Skeleton / spinner] | [Empty state + CTA] | [Error message + Retry] | [Cached display + Banner] |
 
-### Client State Design (when feature includes frontend)
+### Client State Design (when the change depends on state ownership, synchronization, or reset behavior)
 
 | State Category | State | Management Method | Sync Strategy | Reset/Clear Behavior |
 |---------------|-------|-------------------|---------------|----------------------|
@@ -251,7 +250,7 @@ System Invariants:
 
 Fill the Reset/Clear Behavior column when the feature has a reset or clear-all operation. A state that must return to its unused/default value on reset is a state-lifecycle negative (an observable contract: the state stays unused after reset) — record it so it is verified rather than assumed.
 
-### UI Action - API Contract Mapping (when feature includes frontend)
+### UI Action - API Contract Mapping (when a UI action changes, newly relies on, or must preserve a request, response, or error contract)
 
 | UI Action | API Endpoint | Request | Response | Error Contract |
 |-----------|-------------|---------|----------|----------------|
@@ -304,17 +303,19 @@ Mark as N/A with brief rationale when the feature has no data layer dependencies
 
 ### Integration Verification Points
 
-- [List critical integration points that require testing beyond unit-level mocks]
+For connections that require testing beyond unit-level mocks, reference the integration point and identify what mocks alone cannot prove.
 
 ## Verification Strategy
 
-Verification Strategy defines what correctness means and how to prove it at design time. L1/L2/L3 levels (L1: functional operation works as end-user feature; L2: tests that prove the changed behavior pass; L3: build succeeds without errors) define completion verification granularity at task execution time.
+Include an exact command only when its invocation supports a design decision or forms part of the contract under test. The Work Plan specifies executable task checks. Quality agents discover applicable project checks from repository configuration.
+
+L1/L2/L3 levels (L1: functional operation works as end-user feature; L2: tests that prove the changed behavior pass; L3: build succeeds without errors) define completion verification granularity at task execution time.
 
 ### Correctness Proof Method
 
 - **Correctness definition**: [What "correct" means for this change — e.g., "output matches existing behavior", "generated queries execute without error on target DB"]
 - **Verification method**: [Specific technique — e.g., "compare new implementation output against existing implementation", "contract test with real API"]
-- **Verification timing**: [When verification occurs — e.g., "after first vertical slice", "per repository", "at integration phase"]
+- **Verification prerequisites**: [Dependencies or conditions that determine when the behavior can first be observed, if any]
 
 ### Early Verification Point
 
