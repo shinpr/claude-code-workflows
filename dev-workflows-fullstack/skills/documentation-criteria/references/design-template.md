@@ -273,7 +273,7 @@ Include this section only when the feature changes an observable operational bou
 
 ### Existing Data and In-Flight Processing at Upgrade (When Applicable)
 
-[How the changed code reads records, files and configuration written by the previous version, and what it does with processing still in flight when it starts. State what the code does, because this section becomes implementation work.]
+[How the changed code handles records, files and configuration written by the previous version, and work in progress at the upgrade. Where compatibility depends on a transition condition, explain what existing evidence or repository change ensures that condition holds.]
 
 ## Security Considerations
 
