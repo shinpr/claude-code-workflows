@@ -51,7 +51,7 @@ Follow the repository's established test paths, runner routing, and naming. When
 
 ## Regression Testing
 
-- Add a regression test for every reproducible behavior bug fix. When executable reproduction is impossible, record the reason and the alternative static, contract, or environment evidence that prevents recurrence.
+- For each reproducible behavior bug fix, ensure the owning test detects the original failure. When executable reproduction is impossible, record the reason and the alternative static, contract, or environment evidence that prevents recurrence.
 - Before behavior-preserving changes to uncharacterized legacy code, establish passing characterization evidence and rerun it after the change.
 
 ## References
