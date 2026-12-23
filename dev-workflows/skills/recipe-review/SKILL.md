@@ -137,7 +137,7 @@ Invoke task-executor using Agent tool:
 Invoke quality-fixer using Agent tool:
 - `subagent_type`: "dev-workflows:quality-fixer"
 - `description`: "Quality gate check"
-- Copy Step 6 `direct_scope`, `governing_sources`, `observable_verification`, and `correction_findings` inputs unchanged.
+- Copy Step 6 `direct_scope`, `governing_sources`, and `observable_verification` inputs unchanged.
 - Pass Step 6 `mutationEvidence`.
 
 Route the quality-fixer result:

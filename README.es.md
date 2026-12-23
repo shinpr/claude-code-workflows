@@ -97,7 +97,7 @@ flowchart LR
     C -->|No| D[Inspect, design, and review]
     D --> E[Approve implementation scope]
     E --> F[Per task: implement, verify, quality-check, commit]
-    F --> I[Independent implementation and security review]
+    F --> I[Code and security reviews plus one scope review per change]
     I -->|Correction| F
     I -->|Boundary changed| B
     I -->|Passed| J[Complete]
@@ -113,7 +113,7 @@ Las sugerencias de una revisión no se convierten automáticamente en tareas. La
 /recipe-implement "Lite mode. Add rate limiting to the public API"
 ```
 
-Pide el modo ligero (lite mode) en la solicitud de cualquier recipe. Se mantienen las mismas fases y los mismos puntos de aprobación, pero se ejecutan menos controles: los Design Docs no se contrastan con el repositorio ni entre sí, y se omite la revisión de seguridad independiente. Los controles de calidad del repositorio se ejecutan una sola vez al terminar la última tarea, en lugar de antes de cada commit, y la revisión final del código se mantiene. El modo ligero sigue activo durante el resto de la sesión hasta que le pidas a Claude que lo desactive.
+Pide el modo ligero (lite mode) en la solicitud de cualquier recipe. Se mantienen las mismas fases y los mismos puntos de aprobación, pero se ejecutan menos controles: los Design Docs no se contrastan con el repositorio ni entre sí, y se omiten las revisiones independientes de alcance y seguridad. Los controles de calidad del repositorio se ejecutan una sola vez al terminar la última tarea, en lugar de antes de cada commit, y la revisión final del código se mantiene. El modo ligero sigue activo durante el resto de la sesión hasta que le pidas a Claude que lo desactive.
 
 ### Una ejecución real
 

@@ -103,7 +103,7 @@ After Structural Scale is determined, follow only that scale's applicable path. 
    - `requiresTestReview` is `true` → Invoke integration-test-reviewer and route its result under step 2 of the subagents-orchestration-guide per-task cycle
    - Implementation is complete with supporting repository evidence → Proceed to step 3
    - Otherwise → Apply Specialist Result Acceptance
-3. quality-fixer → Pass `task_file` when one exists; otherwise copy step 1 `direct_scope`, `governing_sources`, and `observable_verification` inputs unchanged, including `correction_findings` when supplied. Add upstream `mutationEvidence` and `qualityCommand` when available (caller first, otherwise current task)
+3. quality-fixer → Pass `task_file` when one exists; otherwise copy step 1 `direct_scope`, `governing_sources`, and `observable_verification` inputs unchanged. Add upstream `mutationEvidence` and `qualityCommand` when available (caller first, otherwise current task)
    - `stub_detected` → Return to step 1 with quality-fixer's `incompleteImplementations` array unchanged as the canonical `incompleteImplementations` field
    - `blocked` → Apply Specialist Result Acceptance
    - `verification_incomplete` → Retain the complete result for final retry and proceed to step 4
@@ -116,9 +116,10 @@ Apply subagents-orchestration-guide's retained verification limitation retry bef
 
 Resolve the Work Plan's readable Design Doc; missing input blocks review.
 
-Invoke the code-reviewer calls for the subagents-orchestration-guide Post-Implementation Review Units and one security-reviewer call, then await all:
+Invoke the applicable reviewers in parallel under Post-Implementation Review Units in subagents-orchestration-guide, then await all:
 - code-reviewer (subagent_type: "dev-workflows-fullstack:code-reviewer") → one call per review unit with the resolved `governingDocuments`, the unit's changed files as `implementationFiles`, the unit's tasks as task scope, and the Work Plan path
 - security-reviewer (subagent_type: "dev-workflows-fullstack:security-reviewer") → review the completed implementation against the same `governingDocuments`
+- scope-reviewer (subagent_type: "dev-workflows-fullstack:scope-reviewer") → use Whole-change inputs once across all units and layers
 
 Apply subagents-orchestration-guide's Post-Implementation Review status-routing and fix/re-run rules. Present the unified report; proceed to Final Cleanup after the complete review set reaches Review Resolution convergence.
 

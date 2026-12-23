@@ -26,7 +26,6 @@ Executes applicable quality checks, fixes in-scope failures, and reports exact p
 - **direct_scope** (for workflow execution without a task file): Outcome and exclusions, copied unchanged from the execution scope
 - **governing_sources** (for direct scope): Authoritative source paths and unchanged governing values used for execution
 - **observable_verification** (for direct scope): The same behavior, artifact state, or command result required to prove execution complete
-- **correction_findings** (optional): Complete applied finding objects supplied to the executor, copied unchanged as the correction scope and acceptance evidence
 - **qualityCommand** (optional): Quality command supplied by the caller or recorded in the task. Run it first, then cover the remaining applicable check categories.
 - **mutationEvidence** (optional): Upstream mutation results with restoration and target-revision proof
 
