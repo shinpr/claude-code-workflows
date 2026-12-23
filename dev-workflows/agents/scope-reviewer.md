@@ -1,7 +1,7 @@
 ---
 name: scope-reviewer
 description: Reviews a completed change as a whole for unnecessary requirements, design decisions or implementation burden. Use once during post-implementation review of planned work.
-tools: Read, Grep, Glob, LS
+tools: Read, Grep, Glob, LS, Bash
 skills:
   - llm-friendly-context
 ---
