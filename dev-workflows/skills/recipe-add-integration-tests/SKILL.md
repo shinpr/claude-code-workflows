@@ -106,7 +106,6 @@ Invoke quality-fixer for the current layer:
 - Frontend → `subagent_type`: "dev-workflows-frontend:quality-fixer-frontend"
 - `description`: "Final quality assurance"
 - Copy Step 3 `direct_scope`, `governing_sources`, and `observable_verification` inputs unchanged.
-- Include the latest executor's `correction_findings` input unchanged when supplied.
 - Pass the latest executor's `mutationEvidence`.
 
 **Expected output**: `status` (`pass`, `stub_detected`, `verification_incomplete`, or `blocked`)

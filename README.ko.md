@@ -97,7 +97,7 @@ flowchart LR
     C -->|No| D[Inspect, design, and review]
     D --> E[Approve implementation scope]
     E --> F[Per task: implement, verify, quality-check, commit]
-    F --> I[Independent implementation and security review]
+    F --> I[Independent review of the completed change]
     I -->|Correction| F
     I -->|Boundary changed| B
     I -->|Passed| J[Complete]
@@ -113,7 +113,9 @@ flowchart LR
 /recipe-implement "Lite mode. Add rate limiting to the public API"
 ```
 
-어떤 recipe든 요청에 라이트 모드를 지정하면 됩니다. 단계와 승인 지점은 그대로 두고 검사만 줄입니다. Design Doc을 저장소나 다른 Design Doc과 대조하지 않으며, 별도의 보안 검토도 생략합니다. 저장소 품질 검사는 커밋할 때마다 실행하지 않고 마지막 작업이 끝난 뒤 한 번 실행하며, 최종 코드 검토는 그대로 진행합니다. 라이트 모드는 Claude에게 해제를 요청할 때까지 해당 세션에서 계속 적용됩니다.
+어떤 recipe든 요청에 라이트 모드를 지정하면 됩니다. 단계와 승인 지점은 그대로 두고 검사만 줄입니다. Design Doc을 저장소나 다른 Design Doc과 대조하지 않습니다. 구현을 마친 뒤 해당 기능과 설계가 사용자에게 정말 필요한지 별도로 검토하는 단계와 독립적인 보안 검토도 생략합니다.
+
+저장소 품질 검사는 커밋할 때마다 실행하지 않고 마지막 작업이 끝난 뒤 한 번 실행하며, 최종 코드 검토는 그대로 진행합니다. 라이트 모드는 Claude에게 해제를 요청할 때까지 해당 세션에서 계속 적용됩니다.
 
 ### 실제 워크플로 실행 사례
 

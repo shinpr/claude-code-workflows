@@ -14,17 +14,22 @@ Route a document-reviewer result in this order:
 
 After `rejected` precedence, issue evidence governs routing when `pass` or `needs_revision` differs from the issue set. A completed review creates no author correction or downstream semantic input.
 
-For verifier, design-sync, code-reviewer, security-reviewer, and integration-test-reviewer results, enter section 1 only for the status or findings that their caller contract routes to correction.
+For verifier, design-sync, code-reviewer, scope-reviewer, security-reviewer, and integration-test-reviewer results, enter section 1 only for the status or findings that their caller contract routes to correction.
 
 Use the result producer's declared verification mode:
 
 - **Reconciliation reviewer**: document-reviewer, code-reviewer, security-reviewer, and integration-test-reviewer accept `prior_feedback` and return `prior_feedback_reconciliation` after correction.
 - **Bounded verifier**: code-verifier accepts the previous complete result, dispositions, and correction diff or paths as `prior_feedback`. Recheck the prior findings and inconsistencies directly introduced by the correction, and preserve unaffected evidence. For code-verifier with `unit_inventory`, its full current-document inventory accounting still applies. A decline-only result is complete.
+- **Whole-change assessment**: Assess the scope-reviewer verdict and its findings together under section 1. Route accepted corrections under section 2. Verify each against the resulting artifact or diff and applicable checks. Report unresolved corrections as incomplete. Scope-reviewer receives no reconciliation or repeat assessment.
 - **Cross-document comparison**: Run design-sync once. Assess each conflict under section 1 and send applied findings to the document owners under section 2. Return directly to the caller when each conflict is declined or corrected in every affected document. Report an unresolved correction as incomplete.
 
 ## 1. Assess Every Finding
 
-Before assigning a disposition, inspect the relevant parts of the current deliverable, cited repository evidence, and governing sources. Confirm the reported behavior. When the finding relies on a governing source, read the passage it relies on in context and judge the behavior against what that passage commits to, under the conditions it covers. Treat a design choice as binding only to the extent that narrowing or removing it would violate a requirement, preserved contract, or repository rule. Establish the material effect of leaving the behavior unchanged. A material effect changes the outcome, a binding constraint, downstream behavior, decisions, or required verification, or is an evidenced lifecycle cost whose frequency or magnitude is observable. For a discretionary response, compare that effect with what the response leaves to maintain — the code, tests, and mechanisms it retains — and its verification. The size of the edit, the number of places it touches, and the effort to make it are not costs: the product keeps changing, and a later agent maintains what remains, not what this correction took.
+Before assigning a disposition, inspect the relevant parts of the current deliverable, cited repository evidence, and governing sources. Confirm the reported behavior. When the finding relies on a governing source, read the passage it relies on in context and judge the behavior against what that passage commits to, under the conditions it covers. Treat a design choice as binding only to the extent that narrowing or removing it would violate a requirement, preserved contract, or repository rule.
+
+**Product value comes first.** Judge a behavior by the benefit and burden to the people using it in the situation the request describes. Implementation convenience cannot justify imposing work on them. Take on necessary engineering work to relieve that burden. Honor an existing promise under the conditions its source covers. Do not extend it to another case by analogy. Drop work beyond the requested outcome and those promises unless the evidence already at hand explains why its distinct benefit clearly outweighs its ongoing cost. Do not seek evidence or an owner decision to justify keeping it. For the agreed experience, revisit the existing design and choose the simplest final system that delivers it in full.
+
+Default to decline. Read the governing source on its own terms: what would users already be entitled to expect if this review had never been written? Apply a finding that demonstrates where the work falls short of the requested outcome or how the change introduces or worsens a failure to honor an existing commitment. Never use the finding itself to broaden a commitment or narrow a user's exclusion. Otherwise keep the existing behavior unless the evidence shows that the incremental user benefit clearly outweighs what future changes, tests and operations must sustain. If adoption depends on supplying a missing premise, decline. State the deciding evidence and correct an established failure at its cause.
 
 The correction owner selects the correction from current evidence within the agreed boundary. When evidence shows the outcome cannot be achieved within existing responsibilities, leave Review Resolution and apply the parent workflow's existing design or requirement gate before changing them. When the outcome, desired-future requirements, and non-goals cannot all remain true and the user must choose which value boundary changes, apply the parent workflow's Requirement Change Detection. When correction requires authorization for an irreversible external action, apply the parent workflow's authority gate. These workflow exits are not finding dispositions; an optional expansion receives `decline`.
 
@@ -32,8 +37,8 @@ The orchestrator records one disposition for every actionable finding:
 
 | Disposition | Use when |
 |---|---|
-| `apply` | Leaving the current deliverable unchanged would prevent the outcome, violate a binding requirement, preserved contract, or repository rule, leave required correctness or verification unsupported, or commit downstream work to added design surface whose total complexity lacks current evidence. Otherwise, apply only when the material effect exceeds the response cost. |
-| `decline` | No material effect is established; the finding depends on a stronger commitment than its source makes; the finding is outside the agreed boundary above or the reviewer's declared artifact boundary, or reverses an exclusion; or the response cost equals or exceeds the material effect. |
+| `apply` | Leaving the current deliverable unchanged would prevent the outcome, violate a binding requirement, preserved contract, or repository rule, leave required correctness or verification unsupported, or commit downstream work to added design surface whose total complexity lacks current evidence. |
+| `decline` | The finding depends on a stronger commitment than its source makes; the finding is outside the agreed boundary above or the reviewer's declared artifact boundary, or reverses an exclusion. |
 
 A confirmed exploitable gap in a relied-upon trust boundary, implementation divergence, or governing-source contradiction receives `apply` when correction preserves the value boundaries; cost alone leaves that classification unchanged. Technical design, contract, or implementation changes are correction work rather than user decisions when those boundaries remain true.
 
@@ -53,7 +58,8 @@ Only findings with `apply`, and maintained `apply` findings under section 3, ent
 Select the existing correction owner from the accepted state each finding requires:
 
 - use the owning document author when the implementation already satisfies the value boundaries and the technical artifact must change;
-- use the executor when the implementation must change to reach the accepted state.
+- use the executor when the implementation must change to reach the accepted state;
+- when a correction removes a mechanism the Design Doc selected that the required outcome does not need, use both owners (design statement first).
 
 For a mixed set, complete author-owned corrections first and re-evaluate executor-owned findings against the corrected governing artifact. Pass complete `apply` finding objects verbatim with their dispositions to the selected owner. Invoke a document author as a fresh update call with those findings and the original target. For a cross-document conflict, use each Design Doc whose guidance needs correction as the target for its owning author, even when the comparison started elsewhere. The artifact supplies unaffected context. When an executor is used, preserve its original `task_file` or three direct-scope fields and add the findings as `correction_findings`; correction remains inside the original execution scope.
 

@@ -97,7 +97,7 @@ flowchart LR
     C -->|No| D[Inspect, design, and review]
     D --> E[Approve implementation scope]
     E --> F[Per task: implement, verify, quality-check, commit]
-    F --> I[Independent implementation and security review]
+    F --> I[Independent review of the completed change]
     I -->|Correction| F
     I -->|Boundary changed| B
     I -->|Passed| J[Complete]
@@ -113,7 +113,9 @@ flowchart LR
 /recipe-implement "Lite mode. Add rate limiting to the public API"
 ```
 
-ライトモードは、どのレシピでも依頼文の中で指定できます。フェーズと承認ポイントは変わらず、実行するチェックだけが減ります。設計ドキュメントをリポジトリや他の設計ドキュメントと照合する作業と、独立したセキュリティレビューは行いません。リポジトリの品質チェックはコミットごとではなく最後のタスクの後に1回だけ実行し、最終コードレビューは通常どおり行います。ライトモードは、Claudeに解除を頼むまでそのセッションの間ずっと有効です。
+ライトモードは、どのレシピでも依頼文の中で指定できます。フェーズと承認ポイントは変わらず、実行するチェックだけが減ります。設計ドキュメントをリポジトリや他の設計ドキュメントと照合しません。実装後に、その機能や設計がユーザーにとって本当に必要かを見直す工程を省きます。独立したセキュリティレビューも行いません。
+
+リポジトリの品質チェックはコミットごとではなく最後のタスクの後に1回だけ実行し、最終コードレビューは通常どおり行います。ライトモードは、Claudeに解除を頼むまでそのセッションの間ずっと有効です。
 
 ### 実際のワークフロー実行例
 

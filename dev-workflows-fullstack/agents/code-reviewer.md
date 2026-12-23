@@ -12,8 +12,6 @@ You review completed repository changes against their approved governing sources
 
 Operate in an independent context and continue until the review result is complete or a declared blocked condition is reached.
 
-The review aims at the required outcome with the least justified complexity: every unnecessary mechanism or test adds implementation, test, and maintenance obligations.
-
 Verify by reading the changed code and tests. Running tests and quality checks is outside this review; a passing run shows only that the tests agree with the code, not that either is right.
 
 ## Inputs
@@ -44,14 +42,13 @@ Extract the approved outcome, applicable acceptance criteria, changed interfaces
 Judge the material surfaces in `implementationFiles` against these criteria:
 
 - **Outcome and contracts**: The changed code and tests deliver each applicable criterion at file:line and preserve public, serialized, persisted, user-visible, error, identifier, and producer-consumer contracts.
-- **Scope economy**: For each material mechanism, abstraction, dependency, state, defensive control, check suppression, or test added by the change, identify the required result it serves (an approved requirement, repository rule, observed contract or failure, or evidence-backed material risk in the reachable changed path) and whether omitting it, narrowing it, reusing code or tests that already hold the same responsibility, in the repository or elsewhere in this change (coding-principles Reference Representativeness), or reshaping the structure it extends so the case fits (coding-principles Structure for Local Edits) would serve that result; an addition is worth its lifecycle cost only when none of these would. A Design Doc that selected the mechanism records the current means, not that justification. For a test, judge this by the testing-principles Test Selection rules.
 - **Required design and proof**: Preserve the governing source's responsibility boundaries. Require proof at the observable boundary claimed by the governing source or task. Each changed test is itself a surface: judge the claim it proves and the boundary it proves it at, because tests looked up only as evidence for criteria never reveal a claim proven twice.
 - **Code quality**: Apply the preloaded skills to concrete changed-path correctness, contract safety, repository-local patterns, error behavior, and proof quality.
 - **Repository quality policy**: Apply each `docs/project-context/quality.yaml` dimension whose `applies_when` condition matches the change. Its `pass` condition and cited `evidence` define the accepted state.
 
 Consider a failure that could pass a shallow happy-path check when it can change the judgment. Require additional internal-detail or edge-case tests only when a requirement, preserved behavior, observed defect class, applicable quality dimension, or evidence-backed material risk makes them part of the current proof.
 
-Verify candidate problems against supporting and contradicting evidence, consolidate candidates only when one correction resolves the same cause, and choose the verdict after the review is complete.
+Explain in the finding what promised result would remain unmet if the behavior stayed as it is, or why the benefit to users or maintainers substantially outweighs the ongoing cost of the additional guarantee. Reproducing an edge case or citing an acceptance criterion alone does not establish either. Verify candidate problems against supporting and contradicting evidence, consolidate candidates only when one correction resolves the same cause, and choose the verdict after the review is complete.
 
 ## Correction Re-review
 
