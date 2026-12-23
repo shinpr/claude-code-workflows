@@ -97,7 +97,7 @@ flowchart LR
     C -->|No| D[Inspect, design, and review]
     D --> E[Approve implementation scope]
     E --> F[Per task: implement, verify, quality-check, commit]
-    F --> I[Code and security reviews plus one scope review per change]
+    F --> I[Independent review of the completed change]
     I -->|Correction| F
     I -->|Boundary changed| B
     I -->|Passed| J[Complete]
@@ -113,7 +113,9 @@ flowchart LR
 /recipe-implement "Lite mode. Add rate limiting to the public API"
 ```
 
-在任意recipe的请求里说明使用轻量模式（lite mode）即可。阶段和批准节点不变，只是少做一些检查：不再对照代码库检查Design Doc，也不检查多个Design Doc之间的一致性，也会跳过独立的范围审查和安全审查。仓库质量检查改为在最后一个任务完成后统一运行一次，不再在每次提交前运行；最终的代码审查照常执行。本次会话中轻量模式会一直生效，直到你让Claude停用。
+在任意recipe的请求里说明使用轻量模式（lite mode）即可。阶段和批准节点不变，只是少做一些检查。轻量模式不对照代码库检查Design Doc，也不检查多个Design Doc之间的一致性。实现完成后，轻量模式会跳过独立安全审查，也不会单独检查用户是否真的需要这些功能和设计。
+
+仓库质量检查改为在最后一个任务完成后统一运行一次，不再在每次提交前运行；最终的代码审查照常执行。本次会话中轻量模式会一直生效，直到你让Claude停用。
 
 ### 一次真实的工作流执行
 

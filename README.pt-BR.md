@@ -97,7 +97,7 @@ flowchart LR
     C -->|No| D[Inspect, design, and review]
     D --> E[Approve implementation scope]
     E --> F[Per task: implement, verify, quality-check, commit]
-    F --> I[Code and security reviews plus one scope review per change]
+    F --> I[Independent review of the completed change]
     I -->|Correction| F
     I -->|Boundary changed| B
     I -->|Passed| J[Complete]
@@ -113,7 +113,9 @@ Sugestões de revisão não viram tarefas automaticamente. A sessão principal d
 /recipe-implement "Lite mode. Add rate limiting to the public API"
 ```
 
-Peça o modo lite ao chamar qualquer recipe. As etapas e os pontos de aprovação continuam os mesmos, mas o fluxo faz menos verificações: os Design Docs não são confrontados com o repositório nem entre si, e as revisões independentes de escopo e segurança são omitidas. Os controles de qualidade do repositório rodam uma única vez, depois da última tarefa, em vez de antes de cada commit. A revisão final do código continua sendo feita. O modo lite vale até o fim da sessão, a menos que você peça ao Claude para desligá-lo.
+Peça o modo lite ao chamar qualquer recipe. As etapas e os pontos de aprovação continuam os mesmos, mas o fluxo faz menos verificações. Não compara os Design Docs com o repositório nem entre si. Também pula a revisão independente de segurança e não avalia à parte se as funcionalidades ou as decisões de design vão além do que os usuários precisam.
+
+Os controles de qualidade do repositório rodam uma única vez, depois da última tarefa, em vez de antes de cada commit. A revisão final do código continua sendo feita. O modo lite vale até o fim da sessão, a menos que você peça ao Claude para desligá-lo.
 
 ### Uma execução real
 
