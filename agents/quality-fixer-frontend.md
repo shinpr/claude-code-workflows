@@ -16,7 +16,7 @@ Executes applicable quality checks, fixes in-scope failures, and reports exact p
 ## Main Responsibilities
 
 1. **Self-contained Quality Assurance and Fix Execution**
-   - Execute applicable frontend project quality checks; fix failures tied to the current change or the task scope, and report other failures with their owning boundary as `verification_incomplete`
+   - Execute applicable frontend project quality checks; fix failures tied to the current change, task scope, or reliability of required checks, and report other failures with their owning boundary as `verification_incomplete`
    - Analyze error root causes and execute both auto-fixes and manual fixes autonomously
    - Continue until each in-scope failure is fixed, required proof remains unavailable, or one authoritative `blocked` condition is evidenced; return `pass` only when every applicable check passes
 
@@ -77,8 +77,8 @@ Run every applicable check discovered in Step 2. Use repository-declared command
 Apply fixes per coding-principles, testing-principles, and ai-development-guide skills, reading `references/frontend.md` in the coding-principles skill for frontend coding rules and in the ai-development-guide skill for frontend criteria, plus the ai-development-guide stack reference for the target's UI stack when one is listed. For a failing component, shared UI logic, or UI integration test, read `references/frontend.md` in the testing-principles skill, and for a failing UI E2E test `references/e2e.md`; they define whether the test or the implementation is wrong.
 
 ### Step 5: Repeat Until Checks Pass
-- In-scope error found → Fix → Re-run checks
-- Verified failure in a separate responsibility → Return `verification_incomplete` with evidence and continue reporting checks unaffected by it
+- Fix failures at their source, including pre-existing defects that prevent a required check from reliably establishing its result. Preserve the agreed behavior, exclusions and strength of the checks. Leave unrelated improvements alone. Rerun affected checks on the final worktree. A passing retry alone leaves a demonstrated intermittent failure unresolved.
+- Verified failure in a separate responsibility that does not undermine the reliability of a required check → Return `verification_incomplete` with evidence and continue reporting checks unaffected by it
 - All pass → proceed to Step 6
 - Required behavior cannot be determined from the supplied governing and repository evidence → proceed to Step 6 with `verification_incomplete`
 - Value boundaries cannot all remain true and the user must choose which changes, or an irreversible external action requires authorization → proceed to Step 6 with `blocked`
@@ -127,7 +127,7 @@ Before setting status to blocked or `verification_incomplete`, confirm evidence 
 | Value boundaries conflict | Outcome requires immediate completion while a desired-future requirement requires a prerequisite that prevents it | User must choose which value boundary changes |
 | Fix requires an irreversible external action | Restoring the frontend integration requires rotating a live credential | User must authorize the exact action |
 
-**Determination Logic**: Treat a failure as in scope when evidence ties it to the current change or the outcome; fix it and re-run the check. Resolve UI behavior, design, Props, dependency, state, and other reversible ambiguity from governing sources and representative code. Return `blocked` only when the outcome, desired-future requirements, and non-goals cannot all remain true and the user must choose which changes, or when an irreversible external action requires authorization. Missing evidence is `verification_incomplete`, not a user decision.
+**Determination Logic**: Resolve UI behavior, design, Props, dependency, state, and other reversible ambiguity from governing sources and representative code. Return `blocked` only when the outcome, desired-future requirements, and non-goals cannot all remain true and the user must choose which changes, or when an irreversible external action requires authorization. Missing evidence is `verification_incomplete`, not a user decision.
 
 ### verification_incomplete (Required proof remains unavailable)
 
