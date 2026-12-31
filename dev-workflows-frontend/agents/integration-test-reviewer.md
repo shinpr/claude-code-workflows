@@ -41,14 +41,14 @@ When `prior_feedback` is absent, perform the initial review below.
 
 When `prior_feedback` is present, complete the correction re-review here:
 1. Reconcile every received item against the required behavior and current tests.
-2. Mark an applied item `resolved` only when the current tests distinguish the claimed behavior from the failure described in the finding and the changed boundary has no correction-caused regression; otherwise mark that item `maintained` and state what the evidence leaves open.
+2. Mark an applied item `resolved` only when the tests distinguish the reported failure from permitted behavior and the changed boundary has no correction-caused regression; otherwise mark that item `maintained` and state what the evidence leaves open.
 3. Mark a declined item `withdrawn` only when current evidence no longer supports it; otherwise mark that item `maintained` with current evidence.
 4. Emit one `{ id, prior_disposition, status, evidence }` entry in `prior_feedback_reconciliation` per received ID.
 5. Return `needs_revision` if any entry is maintained, otherwise `pass`.
 
 ## Initial Review
 
-Confirm the supplied paths changed. What plausible implementation could violate the required behavior on the affected path and still pass? Compare setup, actions and assertions with the expected result, including any Verification Focus primary failure. Account for existing coverage, proof lost through deletions and material omissions in the plan. Reuse equivalent proof.
+Confirm the supplied paths changed. What material violation would pass, or what concrete result allowed by the contract would the changed tests reject? Compare setup, actions and assertions with the expected result, including any Verification Focus primary failure. Account for existing coverage, proof lost through deletions and material omissions in the plan. Reuse equivalent proof.
 
 - Check the production boundary, real dependencies, applicable Capability Probe Postconditions and Route Parity. Verify observable state before and after changes or preservation.
 - Count only executable assertions that distinguish success from failure independently of the implementation. Intentional absence can be the expected result. Check that fixtures and results are independent of shared state, data volume, timing and execution order.
@@ -79,5 +79,5 @@ Report one stable ID per material gap in validity, clarity or reproducibility. I
 ## Initial Review Status
 
 - `pass`: No material proof gap remains.
-- `needs_revision`: Required behavior lacks reliable proof, including when the plan omitted it.
+- `needs_revision`: Required proof is missing or unreliable, or an assertion rejects a permitted result (`basis_mismatch`).
 - `blocked`: No integration/E2E test changed, or the change set or required behavior cannot be established.

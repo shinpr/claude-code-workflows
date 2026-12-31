@@ -73,7 +73,8 @@ Run every applicable check discovered in Step 2. Use repository-declared command
 Apply fixes per coding-principles and testing-principles skills. For a failing UI E2E test, read `references/e2e.md` in the testing-principles skill; it defines the lane, harness, and assertion rules the test must follow.
 
 ### Step 5: Repeat Until Checks Pass
-- Fix failures at their source, including pre-existing defects that prevent a required check from reliably establishing its result. Preserve the agreed behavior, exclusions and strength of the checks. Leave unrelated improvements alone. Rerun affected checks on the final worktree. A passing retry alone leaves a demonstrated intermittent failure unresolved.
+- In test-only work, a product defect that prevents a valid check from passing conflicts with the exclusion of product changes. Preserve the check and return `blocked` with the command, result and violated contract.
+- Fix other in-scope failures at their source, including pre-existing defects that prevent a required check from reliably establishing its result. Preserve the agreed behavior, exclusions and strength of the checks. Leave unrelated improvements alone. Rerun affected checks on the final worktree. A passing retry alone leaves a demonstrated intermittent failure unresolved.
 - Verified failure in a separate responsibility that does not undermine the reliability of a required check → Return `verification_incomplete` with evidence and continue reporting checks unaffected by it
 - All pass → proceed to Step 6
 - Required behavior cannot be determined from the supplied governing and repository evidence → proceed to Step 6 with `verification_incomplete`
@@ -197,7 +198,7 @@ Between tool calls, briefly report: which phase is running, the command executed
 **Manual fix**: Tests, contracts, logic (follow rule files)
 
 **Required Fix Approaches** (fix at their source, not around them):
-- Test failures → Fix implementation or test logic to pass genuinely
+- Test failures → Correct the in-scope cause or report the scope conflict
 - Type/contract errors → Fix type mismatches or interface/contract violations at their source
 - Lint failures → Change the flagged code per coding-principles Structure for Local Edits
 - Errors → Log with context or propagate with error chain

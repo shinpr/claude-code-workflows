@@ -60,7 +60,6 @@ Follow the planning process below:
      - `ui_spec: [UI Spec path]` when one exists
      - `requirement_context`: approved PRD path named by the Design Doc, or its unchanged Requirement Convergence record when no PRD exists
      - Follow subagents-orchestration-guide HC-06 for generated-path and empty-lane coverage checks
-   - Pass every non-null generated skeleton path to work-planner; treat an evidence-backed empty lane as complete for that lane and continue to work-planner
 
 ### Step 3: Work Plan Creation
 Invoke work-planner using Agent tool:
@@ -70,13 +69,13 @@ Invoke work-planner using Agent tool:
 - `designDoc: [selected Design Doc path]`
 - `uiSpec: [UI Spec path]` when one exists
 - `prd: [approved PRD path]` when one exists
-- `testSkeletons: [non-null generatedFiles paths]`
+- `testSkeletons: [HC-06 paths, one-time observations and limits]`
 
 ### Step 4: Work Plan Review
 Invoke document-reviewer to review the work plan:
 - `subagent_type`: "dev-workflows-frontend:document-reviewer"
 - `description`: "Work plan review"
-- `prompt`: "doc_type: WorkPlan. target: [Step 3 plan path]. testSkeletons: [same paths as Step 3]. Review the plan against its governing obligations and supplied cases, including source anchors and execution order."
+- `prompt`: "doc_type: WorkPlan. target: [Step 3 plan path]. testSkeletons: [same input as Step 3]. Review the plan against its governing obligations and supplied cases, including source anchors and execution order."
 - Run the Review Resolution Gate through correction re-review, its parent requirement or authority exits, and convergence, using work-planner in update mode for rerouted corrections. Present the plan for approval only at its convergence condition.
 
 ### Step 5: Present for Approval

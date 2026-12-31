@@ -22,14 +22,14 @@ Accept equivalent labels and concise prose with the same meaning. Follow linked 
 ## Selection
 
 1. Derive expected behavior from the approved requirements, acceptance criteria and preserved contracts. Use the Design Doc and applicable UI Spec to locate the earliest observable production boundary and the failures the check must distinguish. Apply testing-principles to establish the required proof boundary, reading its `references/frontend.md` for UI integration proof and `references/e2e.md` for UI E2E proof, then count only behavior existing setup and assertions distinguish from failure.
-2. For uncovered integration/E2E proof, write the smallest sufficient skeleton set. Record the production entry/composition to traverse, real dependencies and allowed substitutes in the existing proof obligation.
-3. Explain each empty lane from sufficient existing proof, a selected skeleton in another lane, or why the accepted behavior requires no proof at that lane's boundary. Return an exact limitation for a required but unavailable boundary.
+2. Select only the integration/E2E regression cases worth adding or adapting. Record the production entry point, real dependencies and allowed substitutes in the proof obligation.
+3. Explain empty lanes against the required boundaries and the combined coverage. For observations still needed outside those tests, identify the one-time check and its boundary or explain why verification is unavailable.
 
 ## Skeleton Contract
 
 Use the repository's language, directory and naming conventions. Each lane has a separate file; preserve existing content and add only non-duplicated obligations. Follow Design Doc patterns where they determine the actual consumer contract.
 
-Add planned cases as comments only, preserving any existing executable tests. Implementers add imports, setup and assertions in the earliest task where the boundary is executable. Keep static gates valid at the skeleton stage without claiming that comments prove behavior.
+Preserve executable tests during planning. For an adaptation, name the case to update in the planning comment so implementation replaces rather than duplicates it. Use comments only. Implementers add imports, setup and assertions in the earliest task where the boundary is executable. Keep static gates valid at the skeleton stage without claiming that comments prove behavior.
 
 Each selected test records:
 
@@ -65,7 +65,7 @@ Each lane value is an existing file path when generated, otherwise JSON `null`. 
 
 ## Completion Check
 
-- Every required integration/E2E boundary has sufficient existing proof, a selected skeleton, or an explicit limitation; unresolved coverage is not a completed claim.
+- Every required integration/E2E boundary has existing proof, a selected skeleton, a one-time check or an explicit limitation; unresolved coverage is not a completed claim.
 - Every new skeleton is necessary for its observable boundary; repeated proof is consolidated.
 - Required real dependencies remain real in the proof contract.
 - New skeleton entries contain only comments and preserve original criteria, dependencies and exact paths for planning.

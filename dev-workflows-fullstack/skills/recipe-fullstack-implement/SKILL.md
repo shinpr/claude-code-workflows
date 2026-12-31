@@ -147,7 +147,7 @@ If task-file deletion fails, include the filesystem error in the completion repo
 In the completion report, list each declined actionable finding with its ID, governing reason, and evidence when any occurred.
 
 ### Test Information Communication
-Apply subagents-orchestration-guide HC-06 to pass generated paths to both work-planner and the Work Plan reviewer.
+Apply subagents-orchestration-guide HC-06 to pass `testSkeletons` to both work-planner and the Work Plan reviewer.
 
 ## Execution Method
 
