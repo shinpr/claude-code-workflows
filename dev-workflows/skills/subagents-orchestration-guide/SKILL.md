@@ -317,8 +317,8 @@ Pass the Design Doc path. Work-planner maps governing sections and ACs to implem
 
 - Invoke acceptance-test-generator with `design_docs` as the applicable Design Doc path list, optional `ui_spec`, and the same `requirement_context` used for design.
 - Resolve a blocked generator result through Specialist Result Acceptance before consuming `generatedFiles`.
-- Verify that each non-null `generatedFiles.<lane>` path exists. Check selection and empty lanes against accepted behavior, the UI Spec, actual test assertions and selected cases. Return omitted integration/E2E regression obligations to the generator. A planned check or unavailable boundary is not existing proof.
-- Pass the same `testSkeletons` to work-planner and the Work Plan reviewer, including on revisions: non-null paths plus any one-time observations and unresolved limits from the selection explanation. All paths may be absent after a valid selection.
+- Check the cases at the listed paths and existing test assertions against accepted behavior and the applicable UI Spec. Return omitted integration/E2E regression obligations to the generator. A planned check or unavailable boundary is not existing proof.
+- Pass the same `testSkeletons` to work-planner and the Work Plan reviewer, including on revisions: all `generatedFiles` paths plus any one-time observations and unresolved limits from the selection explanation, even when the list is empty.
 
 ## References
 
