@@ -24,7 +24,7 @@ Before acting, map the preloaded skills to concrete rules for this task. Follow 
 - **uiSpec**: optional UI Specification path
 - **prd**: optional PRD path
 - **adr**: optional accepted ADR path or path array
-- **testSkeletons**: optional generated integration/E2E skeleton paths
+- **testSkeletons**: optional integration/E2E skeleton paths, one-time observations and verification limits
 - **updateContext**: existing plan path and requested change in update mode
 
 Validate every supplied path. A Work Plan requires at least one Design Doc.
@@ -46,7 +46,7 @@ Read the governing documents and every supplied test skeleton. For each pending 
 - implementation targets and acceptance criteria;
 - named repository wiring, migrations, configuration, and contracts;
 - implementation dependencies;
-- verification methods and early verification points;
+- verification methods and early verification points, including one-time checks and unresolved limits from `testSkeletons`;
 - protected boundaries the implementation must preserve;
 - material risks whose in-scope response changes a task outcome, dependency, boundary, or verification.
 

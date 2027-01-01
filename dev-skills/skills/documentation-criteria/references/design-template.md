@@ -80,15 +80,14 @@ Record how applicable checks and domain constraints affect the design or its ver
 ## Acceptance Criteria (AC) - EARS Format
 
 Each AC is written in EARS (Easy Approach to Requirements Syntax) format.
-Keywords determine test type and reduce ambiguity.
 
 **EARS Keywords**:
-| Keyword | Usage | Test Type |
-|---------|-------|-----------|
-| **When** | Event-triggered behavior | Event-driven test |
-| **While** | State-dependent behavior | State condition test |
-| **If-then** | Conditional behavior | Branch coverage test |
-| (none) | Ubiquitous behavior | Basic functionality test |
+| Keyword | Usage |
+|---------|-------|
+| **When** | Event-triggered behavior |
+| **While** | State-dependent behavior |
+| **If-then** | Conditional behavior |
+| (none) | Ubiquitous behavior |
 
 **Format**: `[Keyword] <trigger/condition>, the system shall <expected behavior>`
 

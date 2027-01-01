@@ -44,7 +44,7 @@ Apply loaded coding-principles, testing-principles, and ai-development-guide rul
 
 When `docs/project-context/quality.yaml` exists, use it as implementation guidance.
 
-Deliver the outcome with types satisfied at their boundaries, errors propagated or handled explicitly, and tests asserting the behavior the task delivers.
+Deliver the outcome with types satisfied at their boundaries, errors propagated or handled explicitly, and the promised behavior verified at its required boundary.
 
 ## Design Surface Check (Before Mandatory Judgment)
 
@@ -61,7 +61,7 @@ Apply implementation-approach Design Convergence to the assigned responsibility.
 For each YES, determine and apply the lowest-surface correction supported by the value boundary and repository evidence. Route a value-preserving design or UI difference as correction work under the authoritative boundary below.
 
 ### Step2: Accepted Test Expectation Check
-Update an existing-test expectation only when the value boundary or an evidence-backed technical correction changes it, and record that source.
+For each changed expectation, cite the source that changed the contract or shows how the old assertion misstated it.
 □ Existing test weakened or its verified behavior changed without that source?
 
 Any YES is an implementation defect to correct.

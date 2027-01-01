@@ -1,6 +1,6 @@
 ---
 name: testing-principles
-description: Language-agnostic testing principles for choosing which tests a change needs, test quality, and proof ownership, including frontend and UI E2E tests. Use when writing tests, deciding test scope, or reviewing test quality.
+description: Choose what to verify now and which regression tests to keep. Use when designing, implementing or reviewing tests, including UI and E2E tests.
 ---
 
 # Language-Agnostic Testing Principles
@@ -9,23 +9,24 @@ Tests here guarantee accepted behavior, and the next agent reads every existing 
 
 ## Test Selection
 
-- Prove accepted behavior by default through integration and E2E tests at the boundary users and callers observe. Add a unit test for logic whose cases one representative boundary test cannot prove, such as calculations, parsing, or branching rules.
-- Each behavioral claim is owned by one test: such logic by its unit test, other behavior by the test at the narrowest integration or E2E boundary where it is observable. A test at a wider boundary or in a variant (viewport, device, role) proves what that boundary or variant adds, such as wiring, mapping, persistence, rendering, or navigation, and keeps at most one representative case of a rule owned elsewhere.
+- Verify each changed behavior where the user or caller observes it. Keep regression tests when required or when catching a specific failure justifies the upkeep. Otherwise use a one-time check.
+- Judge existing and proposed tests together by what their setup and assertions actually detect after the change. Prefer adapting existing tests. Consolidate or remove redundant cases while preserving required boundaries, early detection and useful diagnostics.
+- Give each regression claim one owner, normally at the narrowest observable integration or E2E boundary. Add unit cases only if the necessary boundary tests together miss a material failure or moving cases lowers total cost. Wider boundaries and variants prove only what they add.
 - Determine the required proof boundary from the accepted outcome before minimizing tests. An outcome delivered through an application or service entry point includes the relevant production composition, such as routing, providers, state ownership or adapters. An isolated component test or a test-built substitute composition does not prove that wiring. Reuse proof that traverses it, or select a test that will; choose the harness by what it must observe, not by component count or a lane quota. A disconnected action, lost state update or broken transition can remain invisible to tests below that boundary. Explicitly component-scoped outcomes retain their component boundary.
 - Treat coverage as a diagnostic signal for finding untested areas, not a target; any CI threshold is the project's config, not a quality goal in itself.
 - Use project-configured speed budgets when present. Otherwise investigate test speed only when observed feedback or CI cost is material to the current outcome; retain slower tests when their proof boundary requires it.
 
 ## Test Design Rules
 
-- Structure each test as Arrange, one Act, and Assert; multiple assertions may prove one behavior.
+- Make the setup, actions and observed outcome clear. Keep a sequence together when the regression depends on the transition.
 - Follow the repository's test naming convention and name the condition and observable outcome.
 - Exercise behavior through a public or integration boundary. Assertions verify return values, outputs, errors, or state changes rather than private implementation.
 - Locate UI elements through the repository's query convention; otherwise by accessible role and name or label, then by stable test IDs when no semantic query exists.
 - Use independently derived literal, property, approved snapshot, or fixture expectations. An implementation-derived oracle cannot detect the same implementation defect.
 - Keep each test's expected outcome unconditional. Table-driven or property-based cases are acceptable when each case is reported distinctly and uses an independent oracle.
-- Cover accepted boundary and error behavior; derive cases from the contract instead of adding generic edge-case permutations.
+- Reject material failures, including at boundaries and on error paths, while accepting results the contract permits. Prefer an invariant when it catches the same failures more simply than enumerating examples.
 - Each test creates and cleans up its own state; passes in isolation, in any order, and alongside the tests the runner executes concurrently with it; and controls the time, randomness, and order of concurrent work that affect its result.
-- Keep tests executable. Fix or remove tests that no longer describe accepted behavior; restore tests disabled only to bypass a failure.
+- Keep tests executable. Change expectations only when a governing source changes the contract or shows the old assertion misstated it. Restore tests disabled only to bypass a failure.
 
 ## Mock and Boundary Rules
 

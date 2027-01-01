@@ -44,7 +44,7 @@ Extract the approved outcome, applicable acceptance criteria, changed interfaces
 Judge the material surfaces in `implementationFiles` against these criteria:
 
 - **Outcome and contracts**: Trace each applicable criterion to the implementation at file:line and judge the behavior it delivers. Check public, serialized, persisted, user-visible, error, identifier, and producer-consumer contracts.
-- **Required design and proof**: Preserve the governing source's responsibility boundaries. Judge whether each changed test distinguishes the promised behavior from a material failure at the required boundary and what it proves beyond existing tests.
+- **Required design and proof**: Preserve the governing source's responsibility boundaries. Judge the affected tests together at the required boundary. What material failure would escape, what permitted result would be rejected, and what proof has the change made redundant?
 - **Code quality**: Apply the preloaded skills to concrete changed-path correctness, contract safety, repository-local patterns, error behavior, and proof quality.
 - **Repository quality policy**: Apply each `docs/project-context/quality.yaml` dimension whose `applies_when` condition matches the change. Its `pass` condition and cited `evidence` define the accepted state.
 
@@ -68,7 +68,7 @@ Use these categories:
 - `dd_violation`: implementation contradicts an approved requirement or design contract;
 - `scope_excess`: a material addition is unnecessary or not worth its lifecycle cost and can be removed, narrowed, or absorbed by reshaping the structure it extends while preserving the outcome;
 - `reliability`: a supported use can reach a changed-path failure that violates the approved outcome or a preserved contract;
-- `coverage_gap`: the change lacks an adequate way to verify a required behavior or Verification Focus at the required boundary;
+- `coverage_gap`: proof at the required boundary misses required behavior or Verification Focus, or rejects a permitted result;
 - `quality_rule`: an applicable `docs/project-context/quality.yaml` pass condition is false;
 - `adjacent_residual`: the same verified cause remains in an adjacent in-scope path.
 

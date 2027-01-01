@@ -80,7 +80,7 @@ When the user requests Lite Mode (light mode), read `references/lite-mode.md` be
 
 | Specialist | Responsibility |
 |---|---|
-| task-executor | Implement scoped work and tests, and confirm added tests pass; leave whole-repository quality assurance to the quality-fixer. |
+| task-executor | Implement scoped work and verify the outcome, including through existing tests; leave whole-repository quality assurance to the quality-fixer. |
 | quality-fixer | Run overall checks, fix quality failures, and return `pass` only after completing those fixes. |
 
 For frontend work, substitute task-executor-frontend and quality-fixer-frontend; in fullstack work, select them by task layer.
@@ -317,9 +317,8 @@ Pass the Design Doc path. Work-planner maps governing sections and ACs to implem
 
 - Invoke acceptance-test-generator with `design_docs` as the applicable Design Doc path list, optional `ui_spec`, and the same `requirement_context` used for design.
 - Resolve a blocked generator result through Specialist Result Acceptance before consuming `generatedFiles`.
-- Verify each non-null `generatedFiles.<lane>` path exists. When a lane is `null`, check the generator’s explanation against the accepted criteria, applicable UI Spec, actual existing test assertions and generated skeletons. Confirm that the explanation accounts for the required observable boundary. A proposed test is not existing coverage; return any missing integration/E2E obligation to the generator.
-- When planning, pass the same non-null generated paths as `testSkeletons` to work-planner and the Work Plan reviewer so an omitted file or case remains detectable. Reuse them for plan revisions.
-- Route an unexpected integration generation failure as incomplete generator work. A validated null E2E lane is complete.
+- Check the cases at the listed paths and existing test assertions against accepted behavior and the applicable UI Spec. Return omitted integration/E2E regression obligations to the generator. A planned check or unavailable boundary is not existing proof.
+- Pass the same `testSkeletons` to work-planner and the Work Plan reviewer, including on revisions: all `generatedFiles` paths plus any one-time observations and unresolved limits from the selection explanation, even when the list is empty.
 
 ## References
 

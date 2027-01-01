@@ -12,7 +12,7 @@ Before writing a test, inspect the test scripts, runner configuration, setup fil
 
 ## Test Scope
 
-- In UI code, logic that needs its own unit tests usually lives in shared components, shared UI logic, and utilities with a wide blast radius. Screen behavior is owned by the narrowest test that renders the real composition.
+- Consider how a shared UI rule can fail across consumers when judging regression risk. Screen behavior is owned by the narrowest test that renders the real composition.
 - Configuration that changes runtime or build behavior requires executable validation.
 
 ## Test Data

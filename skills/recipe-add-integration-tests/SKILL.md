@@ -54,9 +54,7 @@ Invoke acceptance-test-generator using Agent tool:
 - `ui_spec`: Existing UI Spec path when present
 - `requirement_context`: Approved PRD path or unchanged Design Doc Requirement Convergence record
 
-Follow subagents-orchestration-guide HC-06 to verify generated paths and coverage of empty lanes before Step 3.
-
-**Expected output**: `generatedFiles` containing integration and e2e paths
+Validate `generatedFiles` under subagents-orchestration-guide HC-06. When no lane needs a skeleton, report the selection and any remaining verification limits and finish without changes.
 
 ### Step 3: Test Implementation
 
@@ -64,9 +62,11 @@ For each layer with generated skeletons, record the current HEAD as `diffBase`, 
 - Backend or single-layer → `subagent_type`: "dev-workflows:task-executor"
 - Frontend → `subagent_type`: "dev-workflows-frontend:task-executor-frontend"
 - `description`: "Implement integration tests"
-- `direct_scope`: Implement the pending cases in this layer’s generated skeletons
+- `direct_scope`: Implement this layer’s pending cases. Change only tests and the harness they require. If a valid check exposes a product defect, preserve the failing check and report the command, observed result and violated contract. Product fixes require separate authorization.
 - `governing_sources`: Step 2 requirement_context, layer-specific Design Doc, applicable UI Spec and generated skeleton paths
 - `observable_verification`: Execute the implemented tests and verify every skeleton claim at its declared boundary
+
+A confirmed product defect stops this recipe at any step, including QA or retry. Report the evidence to the user before any further repair or commit. This is a failed check, not `verification_incomplete`.
 
 Execute one layer at a time through Steps 3→4→5→6→7 before starting the next.
 
